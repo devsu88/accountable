@@ -164,10 +164,13 @@ The counts come from a `GET …/delete-impact` endpoint, called when the dialog 
 
 ## Screens
 
-All screens share one shell:
-- **Left sidebar:** the Accountable wordmark, then the five sections in the intent's order: Dashboard, Organizations, Contacts, Deals, Pipeline. Each has an icon, and the current section is highlighted.
-- **Main area:** a page header (title, a short line of context, and the page's main action button), then the content on the `#F0F4F5` page background.
-- **Panels:** white with rounded corners and a soft shadow, and no outlines.
+All screens share one shell, from the chosen mockup (see *Chosen mockup*):
+- **Top bar:** a white bar that floats near the top of the page, with rounded corners and a soft shadow, and no line under it. It holds:
+  - On the left, the Accountable wordmark: a Midnight dot with a Sea Green centre.
+  - The five sections as pill-shaped tabs, in the intent's order: Dashboard, Organizations, Contacts, Deals, Pipeline. The current one is a Midnight pill with white text.
+  - On the right, the "Add deal" button.
+- **Page header:** a large title in the accent serif, a short line of context under it in the body font, and the page's own figures or actions on the right.
+- **Content:** on the `#F0F4F5` page background, in white panels with large rounded corners and a soft shadow, and no outlines.
 
 URLs:
 
@@ -183,7 +186,17 @@ A refresh on any URL shows the same screen. An unknown id shows "This deal no lo
 
 ### Dashboard
 
-At the top is a row of four figures, each with a short caption:
+**Page header:**
+- A greeting in large accent serif: "Good morning", "Good afternoon" or "Good evening", by the computer's clock.
+- Under it, the date and the number of overdue follow-ups, such as "Wednesday, Nov 25, 2026 · 3 follow-ups are overdue". When nothing is overdue, the second part is left out.
+- On the right, a "Last 12 months" label for the period the charts cover.
+
+**Hero panel:** one wide panel holds, from top to bottom:
+- The four figures, side by side, separated by thin dividers. "Won this month" is shown in the Sea Green text colour, with a small chip comparing it with last month, such as "up 11%".
+- A bar of the open pipeline split by stage, with a key below giving each stage's value and expected revenue. This replaces the separate "Open pipeline by stage" panel listed further down.
+- The revenue-won line chart across the full width, with a dot on every month.
+
+The four figures, each with a short caption:
 
 | Figure | Definition |
 |---|---|
@@ -192,7 +205,7 @@ At the top is a row of four figures, each with a short caption:
 | Won this month | Value of deals won with a close date this month, with the number of deals |
 | Win rate | Won ÷ (won + lost), for deals closed in the last 12 months |
 
-Below them, in a two-column grid:
+Below the hero panel are two rows of two panels: the funnel beside the won-and-lost chart, then follow-ups beside recent activity. The panels:
 
 - **Revenue won (line chart):**
   - Revenue won per month for the last 12 months, including this one, with the area under the line lightly filled in Sea Green.
@@ -200,20 +213,18 @@ Below them, in a two-column grid:
 - **Deals won and lost (bar chart):**
   - Two bars per month for the same 12 months: won in Midnight and lost in grey.
 - **Sales funnel (the visual of the pipeline):**
-  - One band per stage, New to Won. Each band's width shows the value that reached the stage (concern 4).
-  - Each band is labelled with the value, the number of deals, and the conversion from the stage before.
-  - The bands use the stage colours.
-- **Open pipeline by stage:**
-  - For each open stage, a bar of total value with the expected revenue inside it.
-  - Clicking a stage opens the Pipeline.
+  - A funnel that flows from left to right, with one section per stage, New to Won. Each section's height shows the value that reached that stage (concern 4), and the edges curve smoothly from one stage to the next.
+  - Each section shows its number of deals. Below it are the stage name, the value, and the conversion from the stage before, such as "76% of New".
+  - The sections use the stage colours.
+- **Open pipeline by stage:** the split bar in the hero panel. Clicking a stage opens the Pipeline.
 - **Follow-ups:**
-  - Two tabs, Overdue and Upcoming, each showing how many follow-ups it has. Overdue opens first if it has any.
-  - Each row shows: a tick box to mark it done, the description, the contact or deal it's for (linked), and the due date. Overdue dates are in Raspberry.
+  - Two groups, both always shown: Overdue first, then Next 7 days. Each group has a heading with its count.
+  - Overdue rows sit on a very pale Raspberry tint.
+  - Each row shows: a round tick box to mark it done, the description, the contact or deal it's for (linked), and when it's due ("6 days overdue", "Today", "Tomorrow", "In 3 days"). Overdue wording is in Raspberry.
+  - When a group is empty, it says so in one line, such as "Nothing overdue".
 - **Recent activity:**
-  - The 10 latest activities and stage changes, newest first.
-  - Each shows a type icon, a one-line summary, the record it belongs to (linked) and a relative date ("2 days ago").
-
-The page header uses the brand's accent serif for a one-line date, such as "Wednesday, Nov 25, 2026".
+  - The 10 latest activities and stage changes, newest first, as a vertical timeline: a thin line linking a small icon for each entry.
+  - Each entry shows a one-line summary, the record it belongs to (linked) and a relative date ("2 days ago"). A stage change shows the deal, its organization, and the two stage chips with an arrow between them.
 
 ### Tables: Organizations, Contacts, Deals
 
@@ -277,16 +288,25 @@ Below the header, the page shows the linked records and, for contacts and deals,
 Six columns, one per stage, scroll sideways when the screen is narrow.
 
 **Board header:**
-- Open value and expected revenue across all open deals.
-- These update the moment a card moves, before the server replies.
+- The title "Pipeline" in large accent serif, with "Drag a card to change its stage or its place in a column" under it.
+- On the right, three large figures: open value, expected revenue (in the Sea Green text colour) and the number of open deals.
+- The figures update the moment a card moves, before the server replies.
 
-**Column header:**
-- The stage name with its colour dot, the number of deals, the column's total value and its expected revenue.
-- A "+" button that opens the deal form with that stage set. The new card goes to the top of the column.
+**Column:**
+- Each column sits on a pale tint of its stage colour, at about half the chip tint's strength, with rounded corners.
+- The column header is a tinted block in the stage's chip tint. The Won header is solid Midnight with white text. The header shows:
+  - The stage name in the stage's text colour, and the number of deals.
+  - The column's total value, and its expected revenue (or "last 90 days" for Won and Lost).
+  - A round "+" button that opens the deal form with that stage set. The new card goes to the top of the column.
 
 **Card:**
-- Shows the deal name, the organization, the value, the probability, the close date, and the main contact's initials.
-- A late card shows a Raspberry "Late" chip and a Raspberry close date. The brand rules out colouring only one edge of a panel, so there's no coloured side stripe.
+- White, with rounded corners and a soft shadow. Shows:
+  - The deal name and the organization.
+  - The value, in larger JetBrains Mono.
+  - A thin probability bar in the stage colour.
+  - The close date, with the probability as a percentage on the right.
+- A late card shows a Raspberry "Late" chip in its top right corner, and its close date in Raspberry. The brand rules out colouring only one edge of a panel, so there's no coloured side stripe.
+- While a card is dragged, it lifts with a stronger shadow and a slight tilt, and an outlined empty slot shows where it will land.
 
 **Drag and drop:**
 - Cards drag between columns and within a column, and drop at any position.
@@ -317,9 +337,22 @@ Adding and editing happen in a dialog, so the table or board behind it stays in 
 - A confirm dialog with the message from *Delete rules*.
 - The Delete button is in Raspberry, and Cancel has focus.
 
+## Chosen mockup
+
+Mockup 2, "Open canvas", was chosen on Nov 25, 2026 (`docs/mockups/mockup-2.html`, with screenshots `mockup-2-dashboard.png` and `mockup-2-pipeline.png`). The build follows its layout and look. Where this spec's text and the mockup disagree, the spec wins. The mockup's figures are sample values only.
+
+What it brings, compared with the other two mockups:
+- **More room for content:** a floating top bar instead of a sidebar leaves the full width for the dashboard's charts and the pipeline's six columns.
+- **Calm and editorial:** large serif headings and a greeting, generous spacing, and large rounded panels.
+- **Dashboard:** one hero panel brings the headline figures, the pipeline by stage and the revenue trend together. The flowing funnel makes the drop between stages easy to see.
+- **Follow-ups:** overdue and upcoming are both visible at once, with no tabs to click.
+- **Pipeline:** columns tinted in their stage colours, so each stage is easy to tell apart. Cards are wide enough to show a probability bar.
+
+The tables and record pages weren't mocked up. They use the same shell, panels, chips and type as the mockup.
+
 ## Look
 
-The look follows `docs/BRAND.md`. Where the brand and general design habits disagree, the brand wins.
+The look follows `docs/BRAND.md` and the chosen mockup. Where the brand and general design habits disagree, the brand wins.
 
 ### Fonts
 
@@ -328,11 +361,11 @@ Bundled with the app through `@fontsource`, so they work offline:
 | Use | Font |
 |---|---|
 | Headings, body and labels | Instrument Sans |
-| The dashboard's date line, and empty states | Instrument Serif |
+| Page titles, the dashboard greeting, and empty states | Instrument Serif |
 | Money, percentages, counts, figures in tables and charts | JetBrains Mono, with equal-width digits |
 
 Type scale:
-- Page title: 28 px semibold.
+- Page title and greeting: 48 to 52 px Instrument Serif, regular weight.
 - Panel title: 16 px semibold.
 - Body: 14 px.
 - Small and captions: 12 px.
@@ -370,7 +403,7 @@ Charts follow the brand's order when several series sit side by side: Sea Green,
 ### Shapes and spacing
 
 - Spacing on a 4 px grid. Panel padding 24 px; the gap between panels 24 px.
-- Corner radius: panels and dialogs 16 px; cards and inputs 10 px; chips fully rounded.
+- Corner radius: panels 20 px; the top bar and dialogs 16 px; cards 12 px; inputs and buttons 10 px; chips, nav tabs and tick boxes fully rounded.
 - No outlines on panels and cards. A soft shadow lifts them off the page, and a stronger one shows a card being dragged.
 - No single-edge borders on panels, and no rule across the top of the page.
 - Tables use light row dividers and a row highlight on hover, inside a white panel.
