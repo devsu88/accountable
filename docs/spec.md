@@ -467,7 +467,7 @@ The stack is the one in `docs/TECH_STACK.md`. Each job uses a popular library ra
 
 **Running it:**
 - `npm run dev` starts the backend on port 8000 and the frontend on port 5173. The frontend sends `/api` requests on to the backend.
-- `npm run seed` deletes the database and refills it with sample data. It asks nothing, and says what it did.
+- `npm run seed` wipes the database (it drops and recreates its tables, so a running app keeps working) and refills it with sample data. It asks nothing, and says what it did.
 - The tests point the backend at their own database file through an environment variable, so they never touch `data/accountable.db`.
 
 ## Sample data
