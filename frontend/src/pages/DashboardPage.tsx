@@ -25,9 +25,7 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader title={greeting(new Date())} subtitle={subtitle}>
-        <span style={{ background: "var(--panel)", borderRadius: 10, padding: "10px 14px", fontWeight: 600, fontSize: 13, boxShadow: "var(--shadow-card)" }}>
-          Last 12 months
-        </span>
+        <span className={styles.period}><span className={styles.periodInner}>Last 12 months</span></span>
       </PageHeader>
       <HeroPanel data={data} />
       <div className={`${styles.row} ${styles.row2}`}>

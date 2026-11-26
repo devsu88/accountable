@@ -17,10 +17,19 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Month
   );
 }
 
+/** Round axis steps ($50K, $100K ...) instead of whatever divides the largest month evenly. */
+function axisTicks(max: number): number[] {
+  const rough = Math.max(max, 1) / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(rough));
+  const step = ([1, 2, 2.5, 5, 10].find((m) => m * magnitude >= rough) ?? 10) * magnitude;
+  return [0, 1, 2, 3, 4].map((i) => i * step);
+}
+
 const tick = { fontFamily: "var(--font-mono)", fontSize: 11, fill: "var(--ink-muted)" };
 
 /** Revenue won per month, with a dot on every month and a light fill under the line. */
 export function RevenueChart({ months }: { months: Month[] }) {
+  const ticks = axisTicks(Math.max(...months.map((m) => m.revenue)));
   const summary = months.map((m) => `${m.label}: ${money(m.revenue)} from ${m.won_count} deals`).join(". ");
   return (
     <figure className={styles.chartWrap} style={{ margin: 0 }}>
@@ -35,15 +44,15 @@ export function RevenueChart({ months }: { months: Month[] }) {
             </defs>
             <CartesianGrid vertical={false} stroke="var(--divider)" />
             <XAxis dataKey="label" tickLine={false} axisLine={false} tick={tick} />
-            <YAxis tickLine={false} axisLine={false} tick={tick} tickFormatter={shortMoney} width={56} />
+            <YAxis ticks={ticks} domain={[0, ticks[4]]} tickLine={false} axisLine={false} tick={tick} tickFormatter={shortMoney} width={56} />
             <Tooltip content={<Tip />} cursor={{ stroke: "var(--divider)" }} />
             <Area
               type="monotone"
               dataKey="revenue"
-              stroke="var(--primary)"
+              stroke="var(--primary-text)"
               strokeWidth={2.5}
               fill="url(#revenue-fill)"
-              dot={{ r: 4, fill: "#fff", stroke: "var(--primary)", strokeWidth: 2 }}
+              dot={{ r: 4, fill: "#fff", stroke: "var(--primary-text)", strokeWidth: 2 }}
               activeDot={{ r: 6 }}
               isAnimationActive={false}
             />

@@ -14,7 +14,9 @@
     "test:backend": "uv run pytest backend/tests",
     "test:frontend": "npm run test -w frontend",
     "test:e2e": "playwright test",
-    "seed": "uv run python -m backend.app.seed"
+    "seed": "uv run python -m backend.app.seed",
+    "pretest": "node scripts/check-node.mjs",
+    "predev": "node scripts/check-node.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

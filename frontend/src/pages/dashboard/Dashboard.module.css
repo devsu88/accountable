@@ -55,3 +55,6 @@
 .chartWrap { width: 100%; }
 .tip { background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: var(--text-small); box-shadow: var(--shadow-dialog); }
 .tip b { font-family: var(--font-mono); font-size: 13px; }
+
+.period { display: inline-flex; background: var(--panel); border-radius: var(--radius-control); padding: 4px; box-shadow: var(--shadow-card); }
+.periodInner { padding: 6px 14px; border-radius: 7px; background: var(--primary-tint); color: var(--primary-text); font-weight: 600; font-size: 13px; }

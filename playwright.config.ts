@@ -1,8 +1,8 @@
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
 
-const API_PORT = Number(process.env.E2E_API_PORT ?? 8100);
-const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 5180);
+const API_PORT = Number(process.env.E2E_API_PORT ?? 18100);
+const WEB_PORT = Number(process.env.E2E_WEB_PORT ?? 15180);
 const testDb = path.join("e2e", ".data", "test.db");
 
 export const testEnv = {

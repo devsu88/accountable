@@ -40,7 +40,7 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 
 - The data lives in `data/accountable.db` (git ignores it). It's created and filled with sample data the first time the app starts.
 - To start over, run `npm run seed`, or delete the file while the app is stopped.
-- The end-to-end tests use `e2e/.data/test.db` and ports 8100 and 5180, so they can run while `npm run dev` is up. To use other ports: `E2E_API_PORT=8110 E2E_WEB_PORT=5190 npm run test:e2e`.
+- The end-to-end tests use `e2e/.data/test.db` and ports 18100 and 15180, so they can run while `npm run dev` is up. To use other ports: `E2E_API_PORT=8110 E2E_WEB_PORT=5190 npm run test:e2e`.
 - Every Python command goes through `uv run`; the system Python isn't used.
 
 ## Decisions made while building
@@ -56,3 +56,7 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 - **Success criterion 8:** a person uses the app end to end in Chrome, every section and every action, with the console open, and records the result here. Not done yet.
 - Compare `mockup-2-dashboard.png` and `mockup-2-pipeline.png` side by side with screenshots from the running app. The dashboard and pipeline were checked by eye at 1440 and 1024 px and follow the mockup, but not pixel by pixel.
 - Nothing has been committed. The work is all in the working tree on the `mvp` branch.
+
+## If `npm test` fails with "Failed to start forks worker" or `ERR_REQUIRE_ESM`
+
+The terminal is using an old Node (the default here is 22.11). Run `nvm use` in the project folder first. `npm test` and `npm run dev` now stop with that advice when Node is older than 24.
