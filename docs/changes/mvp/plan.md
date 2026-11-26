@@ -1,6 +1,6 @@
 # Plan: building the Accountable MVP
 
-This plan builds what `docs/spec.md` describes, to meet the success criteria in `docs/intent.md`. The look follows the chosen mockup, `docs/mockups/mockup-2.html`. Where this plan and the spec disagree, the spec wins. Each phase ends with a check that must pass before the next phase starts.
+This plan builds what `docs/spec.md` describes, to meet the success criteria in `docs/changes/mvp/intent.md`. The look follows the chosen mockup, `docs/mockups/mockup-2.html`. Where this plan and the spec disagree, the spec wins. Each phase ends with a check that must pass before the next phase starts.
 
 ## Files that change
 

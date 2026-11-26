@@ -1,12 +1,12 @@
 # Status
 
-The MVP described in `docs/spec.md` is built, and all three test suites pass. The one thing left is the by-eye walkthrough in Chrome (success criterion 8), which a person has to do. See *Still to do*.
+The MVP is built, as `docs/spec.md` describes, and all three test suites pass. The one thing left is the by-eye walkthrough in Chrome (success criterion 8), which a person has to do. See *Still to do*.
 
 ## Done
 
-- Plan: `docs/intent.md` agreed.
+- Plan: `docs/changes/mvp/intent.md` agreed.
 - Design: `docs/spec.md` written; mockup 2, "Open canvas", chosen.
-- Build: `docs/plan.md`, phases 0 to 8:
+- Build: `docs/changes/mvp/plan.md`, phases 0 to 8:
   - **0, toolchain:** npm workspace, uv project, Playwright config, a smoke test in each suite.
   - **1 and 2, backend records and rules:** organizations, contacts, deals and activities; delete rules and impact counts; stage-change rules; board moves with gap-free positions; timelines.
   - **3, dashboard and sample data:** `GET /api/dashboard`, the seed (25 organizations, 60 contacts, 40 deals, 112 activities), seeding on first start, `npm run seed`, and the test-only reset route.
@@ -15,6 +15,7 @@ The MVP described in `docs/spec.md` is built, and all three test suites pass. Th
   - **6, pipeline board:** drag and drop with the mouse and the keyboard, optimistic moves with rollback.
   - **7, dashboard:** hero panel, revenue line chart, flowing funnel, won and lost bars, follow-ups, recent activity.
   - **8, finish:** full test run, layout checked at 1440 and 1024 px.
+- Docs reorganized for future changes: `docs/spec.md` describes the whole product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`. The MVP's are in `docs/changes/mvp/`.
 
 ## Tests
 
@@ -56,9 +57,48 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 - **Success criterion 8:** a person uses the app end to end in Chrome, every section and every action, with the console open, and records the result here. Not done yet.
 - Compare `mockup-2-dashboard.png` and `mockup-2-pipeline.png` side by side with screenshots from the running app. The dashboard and pipeline were checked by eye at 1440 and 1024 px and follow the mockup, but not pixel by pixel.
 
-## After the MVP
+## Ideas for later
 
-- **Dashboard date range:** specified in `docs/spec.md`, *After the MVP*. Not started; it waits until the MVP is done.
+Not built, and not in `docs/spec.md`. Each becomes a change, with its own `docs/changes/<branch name>/` folder, once the MVP is done.
+
+### Dashboard date range
+
+Asked for on Nov 26, 2026, after using the app: choose a start and end date that the dashboard's charts cover, in place of the fixed last 12 months.
+
+**What the range applies to.** Only the panels that describe a period:
+
+| Follows the range | Stays as it is |
+|---|---|
+| Revenue won (line chart) | Open pipeline and expected revenue (they describe today) |
+| Deals won and lost (bar chart) | Won this month, with its comparison with last month |
+| Sales funnel (deals created in the range) | Open pipeline by stage (the split bar) |
+| Win rate (deals closed in the range) | Follow-ups (overdue and next 7 days are relative to today) |
+| | Recent activity |
+
+The win rate's caption names the range instead of "last 12 months".
+
+**The control:**
+- It replaces the "Last 12 months" label on the right of the dashboard's page header. It's a button showing the current range, either "Last 12 months" or dates such as "Mar 1, 2026 – Nov 25, 2026".
+- Clicking it opens a popover holding a start date, an end date, an Apply button and a "Last 12 months" button that goes back to the default. It uses native date inputs in a Radix popover, so no new library is needed.
+- The default, and what the dashboard shows with nothing chosen, is the last 12 months, exactly as now.
+- The range is kept in the URL as `/?from=YYYY-MM-DD&to=YYYY-MM-DD`, so a refresh or a shared link shows the same range. A URL without both parameters shows the default.
+
+**Rules:**
+- Both dates are included. The start can't be after the end, and the end can't be after today.
+- The range can be at most 5 years long.
+- Charts stay month by month. The first and last months count only the days inside the range, and their labels say so in the hover text, such as "Mar 1 – 25, 2026".
+- A won deal counts in the month of its close date, as now. A deal counts if that date falls inside the range.
+
+**API:**
+- `GET /api/dashboard` takes optional `from` and `to` query parameters. Without them it returns the last 12 months, as now.
+- The response adds `period: {from, to, is_default}`.
+- A bad range gets a 422 naming `from` or `to`, such as "The start can't be after the end".
+- The rule for the default window stays in `rules.py`, so the backend remains the only place the figures are worked out.
+
+**Tests:**
+- **Backend:** with no parameters, the response is unchanged. A range limits the monthly series, the funnel and the win rate, and leaves the other figures alone. Partial first and last months count only the days in the range. Each bad range gets its 422.
+- **Frontend:** the popover refuses a start after the end, an end after today and a range over 5 years, with the message under the field.
+- **End to end:** choosing a range changes the charts and the win rate but not the open pipeline or the follow-ups. A refresh keeps the range. "Last 12 months" goes back to the default.
 
 ## If `npm test` fails with "Failed to start forks worker" or `ERR_REQUIRE_ESM`
 

@@ -1,5 +1,7 @@
 # Intent: the Accountable MVP
 
+The first change: the brief the MVP was built from. `docs/spec.md` now describes the product as it stands, and is the authority on how it behaves.
+
 ## Problem
 
 A small business keeps track of its customers and sales in spreadsheets, inboxes and people's heads. Nobody can see at a glance which companies we deal with, who our contacts are, what's in the sales pipeline, what happened last with a customer or what needs doing next.
