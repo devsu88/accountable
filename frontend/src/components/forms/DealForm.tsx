@@ -17,7 +17,11 @@ export const dealSchema = z.object({
   organization_id: z.number({ error: "Choose an organization" }),
   contact_id: z.number().nullable(),
   stage: z.enum(["new", "qualified", "proposal", "negotiation", "won", "lost"]),
-  value: z.string().trim().regex(/^\d+$/, "Enter a whole number of dollars, 0 or more"),
+  value: z
+    .string()
+    .trim()
+    .regex(/^\d+$/, "Enter a whole number of dollars, from 0 to 1,000,000,000,000")
+    .refine((v) => Number(v) <= 1_000_000_000_000, "Enter a whole number of dollars, from 0 to 1,000,000,000,000"),
   probability: z
     .string()
     .trim()

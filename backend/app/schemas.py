@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field, ValidationInfo, field_validator
 
 from . import rules
 
+MAX_VALUE = 1_000_000_000_000  # keeps sums and the database's integers safe
+
 StageKey = Literal["new", "qualified", "proposal", "negotiation", "won", "lost"]
 StatusKey = Literal["lead", "qualified", "customer"]
 ActivityType = Literal["note", "call", "email"]
@@ -90,6 +92,13 @@ class ContactPatch(ContactIn):
 
     _name = field_validator("name")(lambda v: _required_text(v, "Enter a name"))
 
+    @field_validator("status")
+    @classmethod
+    def _status_not_null(cls, value):
+        if value is None:
+            raise ValueError("Choose a status")
+        return value
+
 
 # ---- deals ----
 
@@ -98,7 +107,7 @@ class DealIn(BaseModel):
     organization_id: int
     contact_id: int | None = None
     stage: StageKey = "new"
-    value: int = Field(0, ge=0)
+    value: int = Field(0, ge=0, le=MAX_VALUE)
     probability: int | None = Field(None, ge=0, le=100)
     close_date: date | None = None
 
@@ -110,7 +119,7 @@ class DealPatch(BaseModel):
     organization_id: int | None = None
     contact_id: int | None = None
     stage: StageKey | None = None
-    value: int | None = Field(None, ge=0)
+    value: int | None = Field(None, ge=0, le=MAX_VALUE)
     probability: int | None = Field(None, ge=0, le=100)
     close_date: date | None = None
 

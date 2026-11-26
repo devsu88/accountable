@@ -90,3 +90,12 @@ def test_delete_removes_activities_and_history(client, make, count):
     assert client.delete(f"/api/deals/{deal['id']}").status_code == 204
     assert count("activities") == 0 and count("stage_changes") == 0
     assert client.get(f"/api/deals/{deal['id']}").status_code == 404
+
+
+def test_a_value_too_big_for_the_database_is_a_422_not_a_crash(client, make):
+    org = make.org()
+    r = client.post("/api/deals", json={"name": "D", "organization_id": org["id"], "value": 10**20})
+    assert r.status_code == 422 and r.json()["field"] == "value"
+    deal = make.deal(org)
+    r = client.patch(f"/api/deals/{deal['id']}", json={"value": 10**20})
+    assert r.status_code == 422 and r.json()["field"] == "value"

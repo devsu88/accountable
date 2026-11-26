@@ -20,7 +20,7 @@ The MVP described in `docs/spec.md` is built, and all three test suites pass. Th
 
 | Suite | Command | Count |
 |---|---|---|
-| Backend (pytest) | `npm run test:backend` | 64 |
+| Backend (pytest) | `npm run test:backend` | 67 |
 | Frontend (Vitest) | `npm run test:frontend` | 47 |
 | End to end (Playwright, installed Chrome) | `npm run test:e2e` | 38 |
 
@@ -55,7 +55,6 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 
 - **Success criterion 8:** a person uses the app end to end in Chrome, every section and every action, with the console open, and records the result here. Not done yet.
 - Compare `mockup-2-dashboard.png` and `mockup-2-pipeline.png` side by side with screenshots from the running app. The dashboard and pipeline were checked by eye at 1440 and 1024 px and follow the mockup, but not pixel by pixel.
-- Nothing has been committed. The work is all in the working tree on the `mvp` branch.
 
 ## If `npm test` fails with "Failed to start forks worker" or `ERR_REQUIRE_ESM`
 

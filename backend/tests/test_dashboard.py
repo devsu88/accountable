@@ -96,3 +96,11 @@ def test_empty_database(client):
     assert body["open_pipeline"] == {"value": 0, "count": 0}
     assert body["win_rate"]["percent"] is None
     assert len(body["months"]) == 12 and body["recent_activity"] == []
+
+
+def test_won_this_month_ignores_a_close_date_in_a_later_month(client, make):
+    org = make.org("Acme")
+    make.deal(org, "now", stage="won", value=1000, close_date="2026-11-10")
+    make.deal(org, "later", stage="won", value=5000, close_date="2027-03-01")
+    won = dashboard(client)["won_this_month"]
+    assert (won["value"], won["count"]) == (1000, 1)

@@ -69,9 +69,9 @@ def build(conn: Connection) -> dict:
     open_deals = [d for d in all_deals if d["stage"] in rules.OPEN_STAGES]
     expected = lambda items: sum(d["value"] * d["probability"] for d in items) / 100  # noqa: E731
 
-    this_month, last_month = _month_start(today), _month_start(today, 1)
+    this_month, last_month, next_month = _month_start(today), _month_start(today, 1), _month_start(today, -1)
     won = [d for d in all_deals if d["stage"] == "won" and d["close_date"]]
-    won_now = [d for d in won if d["close_date"] >= this_month]
+    won_now = [d for d in won if this_month <= d["close_date"] < next_month]
     won_prev = [d for d in won if last_month <= d["close_date"] < this_month]
     prev_value = sum(d["value"] for d in won_prev)
     now_value = sum(d["value"] for d in won_now)

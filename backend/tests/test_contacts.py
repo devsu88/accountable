@@ -46,3 +46,9 @@ def test_delete_removes_their_activities_and_unlinks_deals(client, make, count):
     kept = client.get(f"/api/deals/{deal['id']}").json()
     assert kept["contact_id"] is None and kept["contact_name"] is None
     assert len(client.get(f"/api/deals/{deal['id']}/timeline").json()) == 2  # activity + creation
+
+
+def test_status_cannot_be_cleared(client, make):
+    contact = make.contact()
+    r = client.patch(f"/api/contacts/{contact['id']}", json={"status": None})
+    assert r.status_code == 422 and r.json()["field"] == "status"

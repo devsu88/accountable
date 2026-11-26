@@ -21,7 +21,7 @@ FIELD_MESSAGES = {
     "happened_at": "Enter when it happened",
     "follow_up_date": "Enter a valid date",
     "close_date": "Enter a valid date",
-    "value": "Enter a whole number of dollars, 0 or more",
+    "value": "Enter a whole number of dollars, from 0 to 1,000,000,000,000",
     "probability": "Enter a number from 0 to 100",
     "index": "Enter a position of 0 or more",
 }
