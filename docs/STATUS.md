@@ -17,6 +17,7 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
   - **8, finish:** full test run, layout checked at 1440 and 1024 px.
 - Docs reorganized for future changes: `docs/spec.md` describes the whole product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`. The MVP's are in `docs/changes/mvp/`.
 - Coding standards written in `docs/STANDARDS.md`, from the spec, the stack and the MVP's code, and linked from `AGENTS.md`.
+- Hooks: a lefthook pre-commit hook (format the staged files, then lint, types and gitleaks), a Claude Code Stop hook that runs `npm run check:quick` and sends failures back once, and a Claude Code hook that blocks edits to `.env` files.
 - Checks: `npm run check` (Prettier, ESLint, `tsc`, ruff, ty, a complexity limit of 15, gitleaks, then `npm test` with at least 80% unit-test line coverage on each side), `npm run check:quick` (the same without the end-to-end tests) and `npm run format`. The code was fixed to pass them, and the frontend gained page tests (`frontend/src/pages/pages.test.tsx`) to reach its coverage.
 
 ## Tests
@@ -34,7 +35,7 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
 You need Node 24 or later (`.nvmrc` says 26; run `nvm use`), [uv](https://docs.astral.sh/uv/), Google Chrome (the end-to-end tests use it), and [gitleaks](https://github.com/gitleaks/gitleaks) on the PATH for `npm run check`.
 
 ```
-npm install      # frontend and test tools
+npm install      # frontend and test tools, and the git pre-commit hook
 uv sync          # backend
 npm run dev      # backend on :8000, frontend on :5173, open http://localhost:5173
 npm test         # all tests; they start their own servers and database
@@ -47,6 +48,7 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 - To start over, run `npm run seed`, or delete the file while the app is stopped.
 - The end-to-end tests use `e2e/.data/test.db` and ports 18100 and 15180, so they can run while `npm run dev` is up. To use other ports: `E2E_API_PORT=8110 E2E_WEB_PORT=5190 npm run test:e2e`.
 - Every Python command goes through `uv run`; the system Python isn't used.
+- The pre-commit hook takes a few seconds. To skip it once, in an emergency: `LEFTHOOK=0 git commit ...`.
 
 ## Decisions made while building
 

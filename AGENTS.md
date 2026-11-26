@@ -32,3 +32,8 @@ Read only the current change's folder, the one matching `git branch --show-curre
 - `npm test`: backend pytest, frontend Vitest, then end-to-end Playwright in Chrome. The unit tests must cover at least 80% of lines on each side. It starts its own servers and database, so nothing else needs to be running.
 
 `npm run check:quick` runs the same checks without the end-to-end tests, for quick feedback while working. `npm run format` fixes the formatting.
+
+## Hooks
+
+- **Git pre-commit (lefthook, `lefthook.yml`):** formats the staged files, then runs ESLint, ruff, `tsc`, ty and gitleaks on them. No tests, so it stays quick. `npm install` installs it.
+- **Claude Code (`.claude/settings.json`, scripts in `.claude/hooks/`):** when a turn ends, `npm run check:quick` runs and any failure comes back to be fixed; it blocks once, then lets the turn end. Any edit to a `.env` file is blocked, whether through the file tools or a shell command.
