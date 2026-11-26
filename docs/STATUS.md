@@ -16,6 +16,7 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
   - **7, dashboard:** hero panel, revenue line chart, flowing funnel, won and lost bars, follow-ups, recent activity.
   - **8, finish:** full test run, layout checked at 1440 and 1024 px.
 - Docs reorganized for future changes: `docs/spec.md` describes the whole product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`. The MVP's are in `docs/changes/mvp/`.
+- Coding standards written in `docs/STANDARDS.md`, from the spec, the stack and the MVP's code, and linked from `AGENTS.md`.
 
 ## Tests
 
