@@ -1,0 +1,57 @@
+.hero { margin-bottom: 24px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; }
+.kpi { padding: 0 24px; }
+.kpi:first-child { padding-left: 0; }
+.kpi + .kpi { box-shadow: -1px 0 0 var(--divider); }
+.kpiLabel { color: var(--ink-muted); font-size: 13px; font-weight: 500; display: flex; align-items: center; gap: 8px; min-height: 22px; }
+.kpiValue { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-figure); font-weight: 600; letter-spacing: -0.03em; margin-top: 6px; }
+.kpiCap { color: var(--ink-muted); font-size: var(--text-small); }
+.good { color: var(--primary-text); }
+.change { display: inline-flex; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--primary-tint); color: var(--primary-text); font-weight: 600; font-size: var(--text-small); }
+.change[data-down="true"] { background: var(--neutral-tint); color: var(--ink-muted); }
+
+.strip { display: flex; height: 12px; border-radius: var(--radius-pill); overflow: hidden; gap: 3px; }
+.strip a { display: block; background: var(--stage); min-width: 6px; }
+.strip a:hover { filter: brightness(0.92); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; font-size: var(--text-small); color: var(--ink-muted); }
+.legend b { color: var(--ink); font-family: var(--font-mono); font-weight: 600; }
+.legend a { color: inherit; font-weight: 400; display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--stage); display: inline-block; }
+.chartTitle { margin-top: 28px; }
+
+.row { display: grid; gap: 24px; margin-bottom: 24px; }
+.row2 { grid-template-columns: 1.25fr 1fr; }
+.row3 { grid-template-columns: 1fr 1fr; margin-bottom: 0; }
+.keys { display: flex; gap: 14px; }
+.keys span { display: inline-flex; align-items: center; gap: 6px; }
+
+.funLabels { display: grid; margin-top: 14px; }
+.funLabels > div { padding-right: 8px; color: var(--stage-text); }
+.funName { font-weight: 600; font-size: 13px; }
+.funValue { font-weight: 600; font-size: 15px; color: var(--ink); }
+.funNote { font-size: var(--text-small); color: var(--ink-muted); }
+
+.group { font-size: var(--text-small); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin: 6px 0 4px; display: flex; align-items: center; gap: 8px; }
+.group.alert { color: var(--alert-text); }
+.group .n { font-family: var(--font-mono); background: var(--alert-tint); color: var(--alert-text); border-radius: var(--radius-pill); padding: 0 7px; letter-spacing: 0; }
+.group .n.calm { background: var(--page); color: var(--ink-muted); }
+.none { color: var(--ink-muted); padding: 6px 0 10px; }
+.fu { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-card); margin: 0 -12px; }
+.fu.od { background: var(--alert-wash); }
+.fuMain { flex: 1; min-width: 0; }
+.fuText { font-weight: 500; }
+.fuSub { font-size: var(--text-small); color: var(--ink-muted); display: flex; align-items: center; gap: 5px; }
+.due { font-size: var(--text-small); font-weight: 600; white-space: nowrap; }
+.overdue { color: var(--alert-text); }
+
+.tl { position: relative; padding: 0 0 0 28px; margin: 0; list-style: none; }
+.tl::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: #edf1f2; border-radius: 2px; }
+.ev { position: relative; padding: 0 0 18px; }
+.pin { position: absolute; left: -28px; top: 0; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: 0 0 0 2px #edf1f2; }
+.evText { font-weight: 500; }
+.evSub { font-size: var(--text-small); color: var(--ink-muted); margin-top: 2px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.evSub time { margin-left: auto; }
+
+.chartWrap { width: 100%; }
+.tip { background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 12px; font-size: var(--text-small); box-shadow: var(--shadow-dialog); }
+.tip b { font-family: var(--font-mono); font-size: 13px; }

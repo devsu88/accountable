@@ -1,0 +1,75 @@
+:root {
+  /* Brand colours */
+  --ink: #073b4c;
+  --ink-muted: #4f6f7a;
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --primary: #06d6a0;
+  --secondary: #ffc145;
+  --tertiary: #f78c6b;
+  --info: #118ab2;
+  --alert: #ef476f;
+  --neutral: #8a9ba1;
+
+  /* Darker versions of the brand colours for text, each 4.5:1 or better on white */
+  --primary-text: #047857;
+  --secondary-text: #8a5a00;
+  --tertiary-text: #a8431f;
+  --info-text: #0e7490;
+  --alert-text: #b8264b;
+
+  /* Tints */
+  --primary-tint: #daf9f1;
+  --secondary-tint: #fff6e3;
+  --tertiary-tint: #feeee9;
+  --info-tint: #dbedf3;
+  --ink-tint: #dae2e4;
+  --neutral-tint: #edf0f1;
+  --alert-tint: #fde3e9;
+  --alert-wash: #fff7f9;
+
+  --divider: #e3eaec;
+  --row-hover: #f6f9fa;
+  --focus: var(--info);
+
+  /* Shape */
+  --radius-panel: 20px;
+  --radius-dialog: 16px;
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 1px 2px rgba(7, 59, 76, 0.04), 0 8px 24px rgba(7, 59, 76, 0.05);
+  --shadow-bar: 0 1px 2px rgba(7, 59, 76, 0.05), 0 6px 20px rgba(7, 59, 76, 0.06);
+  --shadow-card: 0 1px 2px rgba(7, 59, 76, 0.07);
+  --shadow-lift: 0 14px 30px rgba(7, 59, 76, 0.22);
+  --shadow-dialog: 0 20px 60px rgba(7, 59, 76, 0.25);
+
+  /* Spacing on a 4px grid */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  /* Type */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --text-title: 52px;
+  --text-panel: 16px;
+  --text-body: 14px;
+  --text-small: 12px;
+  --text-figure: 32px;
+}
+
+/* A stage sets three variables that chips, columns and bars read from. */
+[data-stage="new"] { --stage: var(--primary); --stage-tint: var(--primary-tint); --stage-text: var(--primary-text); }
+[data-stage="qualified"] { --stage: var(--secondary); --stage-tint: var(--secondary-tint); --stage-text: var(--secondary-text); }
+[data-stage="proposal"] { --stage: var(--tertiary); --stage-tint: var(--tertiary-tint); --stage-text: var(--tertiary-text); }
+[data-stage="negotiation"] { --stage: var(--info); --stage-tint: var(--info-tint); --stage-text: var(--info-text); }
+[data-stage="won"] { --stage: var(--ink); --stage-tint: var(--ink-tint); --stage-text: var(--ink); }
+[data-stage="lost"] { --stage: var(--neutral); --stage-tint: var(--neutral-tint); --stage-text: var(--ink-muted); }

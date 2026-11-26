@@ -1,0 +1,4 @@
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px 24px; }
+.facts dt { font-size: var(--text-small); color: var(--ink-muted); margin-bottom: 2px; }
+.facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.empty { color: var(--ink-muted); }

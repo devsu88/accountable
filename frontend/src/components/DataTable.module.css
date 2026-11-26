@@ -1,0 +1,27 @@
+.toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.search {
+  display: flex; align-items: center; gap: 8px; width: 300px; height: 40px; padding: 0 14px;
+  border-radius: var(--radius-control); background: var(--panel); box-shadow: var(--shadow-card); color: var(--ink-muted);
+}
+.search:focus-within { box-shadow: 0 0 0 2px var(--info); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; color: var(--ink); }
+.count { margin-left: auto; color: var(--ink-muted); font-size: 13px; }
+
+.panel { background: var(--panel); border-radius: var(--radius-panel); box-shadow: var(--shadow-panel); padding: 8px 12px 12px; overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: 10px 12px; font-size: var(--text-small); font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+.table td { padding: 12px; border-top: 1px solid var(--divider); vertical-align: middle; }
+.table tbody tr { cursor: pointer; }
+.table tbody tr:hover, .table tbody tr:focus-within { background: var(--row-hover); }
+.table tbody tr:hover td:first-child, .table tbody tr:focus-within td:first-child { border-top-left-radius: 0; }
+.table [data-numeric="true"] { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table th[data-numeric="true"] { font-family: var(--font-sans); }
+.table th[data-numeric="true"] .sort { margin-left: auto; }
+
+.sort { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 0; font: inherit; color: inherit; font-weight: 600; border-radius: 4px; }
+.sort:hover { color: var(--ink); }
+th[aria-sort="ascending"] .sort, th[aria-sort="descending"] .sort { color: var(--ink); }
+
+.actionsHead { width: 84px; }
+.actions > div { display: flex; justify-content: flex-end; gap: 2px; opacity: 0; transition: opacity 100ms; }
+.table tr:hover .actions > div, .table tr:focus-within .actions > div { opacity: 1; }

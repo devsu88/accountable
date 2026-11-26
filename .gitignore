@@ -77,3 +77,7 @@ Thumbs.db
 logs/
 *.log
 tmp/
+
+# Accountable app data and e2e databases
+data/
+e2e/.data/
