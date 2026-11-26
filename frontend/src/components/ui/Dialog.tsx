@@ -39,7 +39,9 @@ export function Dialog({ open, onOpenChange, title, description, children, width
           <div className={styles.head}>
             <RadixDialog.Title className={styles.title}>{title}</RadixDialog.Title>
             <RadixDialog.Close asChild>
-              <IconButton label="Close"><X size={18} aria-hidden /></IconButton>
+              <IconButton label="Close">
+                <X size={18} aria-hidden />
+              </IconButton>
             </RadixDialog.Close>
           </div>
           {description ? (

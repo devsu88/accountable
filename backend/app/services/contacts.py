@@ -31,9 +31,7 @@ def get(conn: Connection, contact_id: int) -> dict:
     from . import deals as deals_service
 
     row = get_row(conn, contact_id)
-    organization = (
-        {"id": row["organization_id"], "name": row["organization_name"]} if row["organization_id"] else None
-    )
+    organization = {"id": row["organization_id"], "name": row["organization_name"]} if row["organization_id"] else None
     return {**row, "organization": organization, "deals": deals_service.list_all(conn, contact_id=contact_id)}
 
 
@@ -46,8 +44,8 @@ def _check_organization(conn: Connection, organization_id: int | None) -> None:
 
 def create(conn: Connection, data: dict) -> dict:
     _check_organization(conn, data.get("organization_id"))
-    result = conn.execute(insert(contacts).values(**data, created_at=rules.now()))
-    return get(conn, result.inserted_primary_key[0])
+    new_id = conn.execute(insert(contacts).values(**data, created_at=rules.now()).returning(contacts.c.id)).scalar_one()
+    return get(conn, new_id)
 
 
 def patch(conn: Connection, contact_id: int, data: dict) -> dict:

@@ -54,8 +54,10 @@ def _happened_at(value: datetime) -> datetime:
 
 # ---- organizations ----
 
-class OrganizationIn(BaseModel):
-    name: str
+
+# Frozen, since a request body is only read; that lets OrganizationIn narrow its fields.
+class OrganizationPatch(BaseModel, frozen=True):
+    name: str | None = None
     website: str | None = None
     industry: str | None = None
     notes: str | None = None
@@ -65,32 +67,27 @@ class OrganizationIn(BaseModel):
     _text = field_validator("industry", "notes")(lambda v: _optional_text(v))
 
 
-class OrganizationPatch(OrganizationIn):
-    name: str | None = None  # type: ignore[assignment]
+class OrganizationIn(OrganizationPatch):
+    """A new organization: a patch whose name is required."""
 
-    _name = field_validator("name")(lambda v: _required_text(v, "Enter a name"))
+    name: str
 
 
 # ---- contacts ----
 
-class ContactIn(BaseModel):
-    name: str
+
+# Frozen, since a request body is only read; that lets ContactIn narrow its fields.
+class ContactPatch(BaseModel, frozen=True):
+    name: str | None = None
     email: str | None = None
     phone: str | None = None
     job_title: str | None = None
     organization_id: int | None = None
-    status: StatusKey = "lead"
+    status: StatusKey | None = None
 
     _name = field_validator("name")(lambda v: _required_text(v, "Enter a name"))
     _email = field_validator("email")(lambda v: _email(v))
     _text = field_validator("phone", "job_title")(lambda v: _optional_text(v))
-
-
-class ContactPatch(ContactIn):
-    name: str | None = None  # type: ignore[assignment]
-    status: StatusKey | None = None  # type: ignore[assignment]
-
-    _name = field_validator("name")(lambda v: _required_text(v, "Enter a name"))
 
     @field_validator("status")
     @classmethod
@@ -100,7 +97,15 @@ class ContactPatch(ContactIn):
         return value
 
 
+class ContactIn(ContactPatch):
+    """A new contact: a patch whose name is required and whose status defaults to lead."""
+
+    name: str
+    status: StatusKey = "lead"
+
+
 # ---- deals ----
+
 
 class DealIn(BaseModel):
     name: str
@@ -139,6 +144,7 @@ class DealMove(BaseModel):
 
 
 # ---- activities ----
+
 
 class ActivityIn(BaseModel):
     type: ActivityType

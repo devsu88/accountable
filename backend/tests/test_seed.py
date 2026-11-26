@@ -81,7 +81,7 @@ def test_emails_and_websites_use_example(db_file):
 def test_reset_brings_the_sample_data_back(db_file, count=None):
     client = seeded(db_file)
     engine = client.app.state.engine
-    total = lambda t: len(rows(client, t))  # noqa: E731
+    total = lambda t: len(rows(client, t))
     before = {t: total(t) for t in ("organizations", "contacts", "deals", "activities", "stage_changes")}
     client.delete("/api/organizations/1")
     client.post("/api/organizations", json={"name": "Mine"})

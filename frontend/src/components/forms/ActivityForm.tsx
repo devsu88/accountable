@@ -37,15 +37,21 @@ interface Props {
   parent?: { contact_id: number } | { deal_id: number };
   activity?: ActivityEntry;
   onDone: () => void;
-  autoFocus?: boolean;
 }
 
 /** Used inline as the "Log activity" box and inside the edit dialog. */
-export function ActivityForm({ parent, activity, onDone, autoFocus }: Props) {
+export function ActivityForm({ parent, activity, onDone }: Props) {
   const toast = useToast();
   const today = useToday();
   const save = useSaveActivity();
-  const { register, control, handleSubmit, setError, reset, formState: { errors } } = useForm<Values>({
+  const {
+    register,
+    control,
+    handleSubmit,
+    setError,
+    reset,
+    formState: { errors },
+  } = useForm<Values>({
     resolver: zodResolver(activitySchema(today)),
     mode: "onTouched",
     defaultValues: {
@@ -71,7 +77,8 @@ export function ActivityForm({ parent, activity, onDone, autoFocus }: Props) {
       {
         onSuccess: () => {
           toast.show(activity ? "Activity saved" : "Activity logged");
-          if (!activity) reset({ type: values.type, description: "", happened_at: nowForInput(today), follow_up_date: "" });
+          if (!activity)
+            reset({ type: values.type, description: "", happened_at: nowForInput(today), follow_up_date: "" });
           onDone();
         },
         onError: (error) => showServerError(error, setError, FIELDS, toast.error),
@@ -80,14 +87,21 @@ export function ActivityForm({ parent, activity, onDone, autoFocus }: Props) {
   );
 
   return (
-    <form onSubmit={submit} noValidate className={styles.inline} aria-label={activity ? "Edit activity" : "Log activity"}>
+    <form
+      onSubmit={submit}
+      noValidate
+      className={styles.inline}
+      aria-label={activity ? "Edit activity" : "Log activity"}
+    >
       <Controller
         control={control}
         name="type"
-        render={({ field }) => <Segmented label="Type" value={field.value} onChange={field.onChange} options={TYPE_OPTIONS} />}
+        render={({ field }) => (
+          <Segmented label="Type" value={field.value} onChange={field.onChange} options={TYPE_OPTIONS} />
+        )}
       />
       <Field label="Description" required error={errors.description?.message}>
-        <textarea {...register("description")} rows={2} autoFocus={autoFocus} />
+        <textarea {...register("description")} rows={2} />
       </Field>
       <div className={styles.row}>
         <Field label="When it happened" required error={errors.happened_at?.message}>
@@ -98,8 +112,14 @@ export function ActivityForm({ parent, activity, onDone, autoFocus }: Props) {
         </Field>
       </div>
       <div className={styles.inlineActions}>
-        {activity && <Button variant="secondary" onClick={onDone}>Cancel</Button>}
-        <Button type="submit" disabled={save.isPending}>{activity ? "Save" : "Log activity"}</Button>
+        {activity && (
+          <Button variant="secondary" onClick={onDone}>
+            Cancel
+          </Button>
+        )}
+        <Button type="submit" disabled={save.isPending}>
+          {activity ? "Save" : "Log activity"}
+        </Button>
       </div>
     </form>
   );

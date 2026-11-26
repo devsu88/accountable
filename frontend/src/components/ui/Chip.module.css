@@ -1,8 +1,25 @@
 .chip {
-  display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--radius-pill);
-  font-size: var(--text-small); font-weight: 600; white-space: nowrap;
-  background: var(--stage-tint); color: var(--stage-text);
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--stage-tint);
+  color: var(--stage-text);
 }
-.late, .alert { background: var(--alert-tint); color: var(--alert-text); }
-.calm { background: var(--page); color: var(--ink-muted); }
-.good { background: var(--primary-tint); color: var(--primary-text); }
+.late,
+.alert {
+  background: var(--alert-tint);
+  color: var(--alert-text);
+}
+.calm {
+  background: var(--page);
+  color: var(--ink-muted);
+}
+.good {
+  background: var(--primary-tint);
+  color: var(--primary-text);
+}

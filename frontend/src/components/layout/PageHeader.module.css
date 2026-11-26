@@ -1,5 +1,29 @@
-.header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin: 4px 4px 24px; }
-.text { min-width: 0; }
-.text h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-title); line-height: 1; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.text p { color: var(--ink-muted); font-size: 15px; margin-top: 10px; }
-.side { display: flex; align-items: center; gap: 12px; flex: none; }
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin: 4px 4px 24px;
+}
+.text {
+  min-width: 0;
+}
+.text h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.text p {
+  color: var(--ink-muted);
+  font-size: 15px;
+  margin-top: 10px;
+}
+.side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}

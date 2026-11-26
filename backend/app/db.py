@@ -1,8 +1,20 @@
 """SQLAlchemy Core engine and the five tables, with the delete rules the spec asks for."""
 
 from sqlalchemy import (
-    Boolean, CheckConstraint, Column, Date, DateTime, ForeignKey, Index, Integer,
-    MetaData, String, Table, Text, create_engine, event,
+    Boolean,
+    CheckConstraint,
+    Column,
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    MetaData,
+    String,
+    Table,
+    Text,
+    create_engine,
+    event,
 )
 from sqlalchemy.engine import Engine
 
@@ -16,7 +28,8 @@ def _in(column: str, values: list[str]) -> str:
 
 
 organizations = Table(
-    "organizations", metadata,
+    "organizations",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("website", String),
@@ -26,7 +39,8 @@ organizations = Table(
 )
 
 contacts = Table(
-    "contacts", metadata,
+    "contacts",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("email", String),
@@ -39,7 +53,8 @@ contacts = Table(
 )
 
 deals = Table(
-    "deals", metadata,
+    "deals",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("name", String, nullable=False),
     Column("organization_id", Integer, ForeignKey("organizations.id", ondelete="CASCADE"), nullable=False),
@@ -59,7 +74,8 @@ deals = Table(
 )
 
 activities = Table(
-    "activities", metadata,
+    "activities",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("type", String, nullable=False),
     Column("contact_id", Integer, ForeignKey("contacts.id", ondelete="CASCADE")),
@@ -76,7 +92,8 @@ activities = Table(
 )
 
 stage_changes = Table(
-    "stage_changes", metadata,
+    "stage_changes",
+    metadata,
     Column("id", Integer, primary_key=True),
     Column("deal_id", Integer, ForeignKey("deals.id", ondelete="CASCADE"), nullable=False),
     Column("from_stage", String),

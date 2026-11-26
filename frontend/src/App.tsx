@@ -40,7 +40,10 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ToastProvider>
-        <MetaProvider loading={<Loading />} failed={<LoadFailed onRetry={() => queryClient.refetchQueries({ queryKey: ["meta"] })} />}>
+        <MetaProvider
+          loading={<Loading />}
+          failed={<LoadFailed onRetry={() => queryClient.refetchQueries({ queryKey: ["meta"] })} />}
+        >
           <RouterProvider router={router} />
         </MetaProvider>
       </ToastProvider>

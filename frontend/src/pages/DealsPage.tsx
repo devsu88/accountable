@@ -33,13 +33,19 @@ export function DealsPage() {
     {
       accessorKey: "name",
       header: "Name",
-      cell: ({ row }) => <Link to={`/deals/${row.original.id}`} className={styles.nameCell}>{row.original.name}</Link>,
+      cell: ({ row }) => (
+        <Link to={`/deals/${row.original.id}`} className={styles.nameCell}>
+          {row.original.name}
+        </Link>
+      ),
     },
     {
       id: "organization",
       header: "Organization",
       accessorFn: (d) => d.organization_name,
-      cell: ({ row }) => <Link to={`/organizations/${row.original.organization_id}`}>{row.original.organization_name}</Link>,
+      cell: ({ row }) => (
+        <Link to={`/organizations/${row.original.organization_id}`}>{row.original.organization_name}</Link>
+      ),
     },
     {
       id: "contact",
@@ -59,9 +65,24 @@ export function DealsPage() {
       sortingFn: (a, b) => ALL_STAGES.indexOf(a.original.stage) - ALL_STAGES.indexOf(b.original.stage),
       cell: ({ row }) => <StageChip stage={row.original.stage} />,
     },
-    { accessorKey: "value", header: "Value", meta: { numeric: true }, cell: ({ getValue }) => money(getValue<number>()) },
-    { accessorKey: "probability", header: "Probability", meta: { numeric: true }, cell: ({ getValue }) => percent(getValue<number>()) },
-    { accessorKey: "expected_revenue", header: "Expected revenue", meta: { numeric: true }, cell: ({ getValue }) => money(getValue<number>()) },
+    {
+      accessorKey: "value",
+      header: "Value",
+      meta: { numeric: true },
+      cell: ({ getValue }) => money(getValue<number>()),
+    },
+    {
+      accessorKey: "probability",
+      header: "Probability",
+      meta: { numeric: true },
+      cell: ({ getValue }) => percent(getValue<number>()),
+    },
+    {
+      accessorKey: "expected_revenue",
+      header: "Expected revenue",
+      meta: { numeric: true },
+      cell: ({ getValue }) => money(getValue<number>()),
+    },
     {
       id: "close_date",
       header: "Close date",
@@ -84,9 +105,16 @@ export function DealsPage() {
   return (
     <>
       <PageHeader title="Deals" subtitle="Everything in the pipeline, and everything closed">
-        <Button onClick={() => forms.add("deal")}><Plus size={16} aria-hidden />Add deal</Button>
+        <Button onClick={() => forms.add("deal")}>
+          <Plus size={16} aria-hidden />
+          Add deal
+        </Button>
       </PageHeader>
-      {isLoading ? <Loading /> : isError ? <LoadFailed onRetry={() => refetch()} /> : (
+      {isLoading ? (
+        <Loading />
+      ) : isError ? (
+        <LoadFailed onRetry={() => refetch()} />
+      ) : (
         <DataTable
           data={data!.filter((d) => matches(d, filter))}
           columns={columns}

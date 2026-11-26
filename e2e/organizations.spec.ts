@@ -49,7 +49,10 @@ test("Escape cancels a form without saving", async ({ page, request }) => {
   expect((await getOrganizations(request)).length).toBe(before);
 });
 
-test("an organization's page shows its contacts and deals, with add buttons that pre-fill it", async ({ page, request }) => {
+test("an organization's page shows its contacts and deals, with add buttons that pre-fill it", async ({
+  page,
+  request,
+}) => {
   const orgs = await getOrganizations(request);
   const org = orgs.find((o) => o.contact_count > 0 && o.open_deal_count > 0)!;
   const deals = (await getDeals(request)).filter((d) => d.organization_id === org.id);

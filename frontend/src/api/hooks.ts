@@ -4,8 +4,17 @@ import { applyMove } from "../lib/board";
 import { api, ApiError } from "./client";
 import { useProbabilities, useToday } from "./meta";
 import type {
-  ActivityEntry, Contact, ContactDetail, Dashboard, DeleteImpact, DeleteKind, Deal, OrganizationDetail,
-  OrganizationListItem, Stage, TimelineEntry,
+  ActivityEntry,
+  Contact,
+  ContactDetail,
+  Dashboard,
+  DeleteImpact,
+  DeleteKind,
+  Deal,
+  OrganizationDetail,
+  OrganizationListItem,
+  Stage,
+  TimelineEntry,
 } from "./types";
 
 const PATHS = { organization: "organizations", contact: "contacts", deal: "deals" } as const;
@@ -13,7 +22,11 @@ const PATHS = { organization: "organizations", contact: "contacts", deal: "deals
 export const useOrganizations = () =>
   useQuery({ queryKey: ["organizations"], queryFn: () => api.get<OrganizationListItem[]>("/organizations") });
 export const useOrganization = (id: number) =>
-  useQuery({ queryKey: ["organization", id], queryFn: () => api.get<OrganizationDetail>(`/organizations/${id}`), retry: false });
+  useQuery({
+    queryKey: ["organization", id],
+    queryFn: () => api.get<OrganizationDetail>(`/organizations/${id}`),
+    retry: false,
+  });
 export const useContacts = () => useQuery({ queryKey: ["contacts"], queryFn: () => api.get<Contact[]>("/contacts") });
 export const useContact = (id: number) =>
   useQuery({ queryKey: ["contact", id], queryFn: () => api.get<ContactDetail>(`/contacts/${id}`), retry: false });
@@ -21,8 +34,12 @@ export const useDeals = () => useQuery({ queryKey: ["deals"], queryFn: () => api
 export const useDeal = (id: number) =>
   useQuery({ queryKey: ["deal", id], queryFn: () => api.get<Deal>(`/deals/${id}`), retry: false });
 export const useTimeline = (kind: "contact" | "deal", id: number) =>
-  useQuery({ queryKey: ["timeline", kind, id], queryFn: () => api.get<TimelineEntry[]>(`/${PATHS[kind]}/${id}/timeline`) });
-export const useDashboard = () => useQuery({ queryKey: ["dashboard"], queryFn: () => api.get<Dashboard>("/dashboard") });
+  useQuery({
+    queryKey: ["timeline", kind, id],
+    queryFn: () => api.get<TimelineEntry[]>(`/${PATHS[kind]}/${id}/timeline`),
+  });
+export const useDashboard = () =>
+  useQuery({ queryKey: ["dashboard"], queryFn: () => api.get<Dashboard>("/dashboard") });
 export const useDeleteImpact = (kind: DeleteKind, id: number, enabled = true) =>
   useQuery({
     enabled,
@@ -63,7 +80,9 @@ export function useSaveActivity() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ id, values }: { id?: number; values: Record<string, unknown> }) =>
-      id === undefined ? api.post<ActivityEntry>("/activities", values) : api.patch<ActivityEntry>(`/activities/${id}`, values),
+      id === undefined
+        ? api.post<ActivityEntry>("/activities", values)
+        : api.patch<ActivityEntry>(`/activities/${id}`, values),
     onSuccess: () => refreshAll(qc),
   });
 }
@@ -76,7 +95,8 @@ export function useDeleteActivity() {
   });
 }
 
-const message = (error: unknown) => (error instanceof ApiError ? error.message : "Something went wrong. Please try again.");
+const message = (error: unknown) =>
+  error instanceof ApiError ? error.message : "Something went wrong. Please try again.";
 
 /** Board move: the cards change before the server replies, and go back with a message if it refuses. */
 export function useMoveDeal() {
@@ -106,7 +126,8 @@ export function useToggleFollowUp() {
   const qc = useQueryClient();
   const toast = useToast();
   return useMutation({
-    mutationFn: ({ id, done }: { id: number; done: boolean }) => api.patch<ActivityEntry>(`/activities/${id}`, { done }),
+    mutationFn: ({ id, done }: { id: number; done: boolean }) =>
+      api.patch<ActivityEntry>(`/activities/${id}`, { done }),
     onMutate: async ({ id, done }) => {
       await Promise.all([qc.cancelQueries({ queryKey: ["dashboard"] }), qc.cancelQueries({ queryKey: ["timeline"] })]);
       const dashboard = qc.getQueryData<Dashboard>(["dashboard"]);

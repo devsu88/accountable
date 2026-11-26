@@ -4,7 +4,12 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { DataTable } from "./DataTable";
 
-interface Row { id: number; name: string; industry: string; open: number }
+interface Row {
+  id: number;
+  name: string;
+  industry: string;
+  open: number;
+}
 const rows: Row[] = [
   { id: 1, name: "Northwind Labs", industry: "Manufacturing", open: 3 },
   { id: 2, name: "bluewater Logistics", industry: "Logistics", open: 12 },
@@ -19,13 +24,25 @@ const columns: ColumnDef<Row>[] = [
 function setup(data = rows) {
   render(
     <MemoryRouter>
-      <DataTable data={data} columns={columns} noun={["organization", "organizations"]} initialSort={{ id: "name" }}
-        rowHref={(r) => `/organizations/${r.id}`} rowLabel={(r) => r.name} onEdit={() => {}} onDelete={() => {}} />
+      <DataTable
+        data={data}
+        columns={columns}
+        noun={["organization", "organizations"]}
+        initialSort={{ id: "name" }}
+        rowHref={(r) => `/organizations/${r.id}`}
+        rowLabel={(r) => r.name}
+        onEdit={() => {}}
+        onDelete={() => {}}
+      />
     </MemoryRouter>,
   );
   return userEvent.setup();
 }
-const names = () => screen.getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell")[0].textContent);
+const names = () =>
+  screen
+    .getAllByRole("row")
+    .slice(1)
+    .map((r) => within(r).getAllByRole("cell")[0].textContent);
 
 describe("DataTable", () => {
   it("shows a count", () => {

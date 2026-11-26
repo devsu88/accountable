@@ -60,7 +60,7 @@ def test_move_to_own_place_changes_nothing(client, make, count):
 
 
 def test_move_to_won_sets_close_date_and_back_out_keeps_it(client, make):
-    org, d = setup(make)
+    _, d = setup(make)
     won = move(client, d["A"], "won", 0)
     assert won["close_date"] == "2026-11-25" and won["probability"] == 100
     back = move(client, d["A"], "qualified", 0)
@@ -68,7 +68,7 @@ def test_move_to_won_sets_close_date_and_back_out_keeps_it(client, make):
 
 
 def test_positions_stay_gap_free_after_any_delete(client, make):
-    org, d = setup(make)
+    _, d = setup(make)
     other = make.org("Other")
     make.deal(other, "X", stage="qualified")
     client.delete(f"/api/deals/{d['B']['id']}")

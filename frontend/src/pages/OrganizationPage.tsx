@@ -39,10 +39,19 @@ export function OrganizationPage() {
       </PageHeader>
 
       <Panel>
-        <div className={styles.panelHead}><h2>Details</h2></div>
+        <div className={styles.panelHead}>
+          <h2>Details</h2>
+        </div>
         <Facts
           items={[
-            { label: "Website", value: data.website && <a href={data.website} target="_blank" rel="noreferrer">{data.website.replace(/^https?:\/\//, "")}</a> },
+            {
+              label: "Website",
+              value: data.website && (
+                <a href={data.website} target="_blank" rel="noreferrer">
+                  {data.website.replace(/^https?:\/\//, "")}
+                </a>
+              ),
+            },
             { label: "Industry", value: data.industry },
             { label: "Added", value: formatDate(data.created_at) },
             { label: "Notes", value: data.notes },
@@ -55,7 +64,8 @@ export function OrganizationPage() {
           <div className={styles.panelHead}>
             <h2>Contacts</h2>
             <Button variant="secondary" onClick={() => forms.add("contact", { organization_id: data.id })}>
-              <Plus size={15} aria-hidden />Add contact
+              <Plus size={15} aria-hidden />
+              Add contact
             </Button>
           </div>
           <MiniTable
@@ -72,7 +82,8 @@ export function OrganizationPage() {
           <div className={styles.panelHead}>
             <h2>Deals</h2>
             <Button variant="secondary" onClick={() => forms.add("deal", { organization_id: data.id })}>
-              <Plus size={15} aria-hidden />Add deal
+              <Plus size={15} aria-hidden />
+              Add deal
             </Button>
           </div>
           <MiniTable
@@ -88,10 +99,16 @@ export function OrganizationPage() {
                 cell: (d) =>
                   d.close_date ? (
                     <span className={isLate(d.stage, d.close_date, today) ? styles.late : undefined}>
-                      {isLate(d.stage, d.close_date, today) && <><LateChip />{" "}</>}
+                      {isLate(d.stage, d.close_date, today) && (
+                        <>
+                          <LateChip />{" "}
+                        </>
+                      )}
                       {formatDate(d.close_date)}
                     </span>
-                  ) : "",
+                  ) : (
+                    ""
+                  ),
               },
             ]}
           />

@@ -14,7 +14,7 @@ def test_late_rules():
 
 
 def test_follow_up_windows():
-    state = lambda d, done=False: rules.follow_up_state(d, done, TODAY)  # noqa: E731
+    state = lambda d, done=False: rules.follow_up_state(d, done, TODAY)
     assert state(date(2026, 11, 24)) == "overdue"
     assert state(date(2026, 11, 25)) == "upcoming"
     assert state(date(2026, 12, 2)) == "upcoming"

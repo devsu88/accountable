@@ -1,12 +1,17 @@
 import { expect, getContacts, getDashboard, getDeals, test, toast } from "./fixtures";
 
 async function dealWithContact(request: import("@playwright/test").APIRequestContext) {
-  const deal = (await getDeals(request)).find((d) => d.contact_id !== null && ["new", "qualified", "proposal", "negotiation"].includes(d.stage))!;
+  const deal = (await getDeals(request)).find(
+    (d) => d.contact_id !== null && ["new", "qualified", "proposal", "negotiation"].includes(d.stage),
+  )!;
   const contact = (await getContacts(request)).find((c) => c.id === deal.contact_id);
   return { deal, contact };
 }
 
-test("log a call with a follow-up: it shows in both timelines and on the dashboard, and can be ticked off", async ({ page, request }) => {
+test("log a call with a follow-up: it shows in both timelines and on the dashboard, and can be ticked off", async ({
+  page,
+  request,
+}) => {
   const { deal, contact } = await dealWithContact(request);
   const description = "Zed asked for revised pricing";
 
@@ -26,7 +31,9 @@ test("log a call with a follow-up: it shows in both timelines and on the dashboa
   await page.goto(`/contacts/${contact.id}`);
   const contactTimeline = page.getByRole("region", { name: "Timeline" });
   await expect(contactTimeline.getByText(description)).toBeVisible();
-  await expect(contactTimeline.locator("li").filter({ hasText: description }).getByRole("link", { name: deal.name })).toBeVisible();
+  await expect(
+    contactTimeline.locator("li").filter({ hasText: description }).getByRole("link", { name: deal.name }),
+  ).toBeVisible();
 
   const before = (await getDashboard(request)).follow_ups.upcoming.length;
   await page.goto("/");
@@ -40,7 +47,9 @@ test("log a call with a follow-up: it shows in both timelines and on the dashboa
 
   await page.goto(`/deals/${deal.id}`);
   await expect(page.getByRole("checkbox", { name: `Mark not done: ${description}` })).toBeChecked();
-  await expect(page.getByRole("region", { name: "Timeline" }).locator("li").filter({ hasText: description })).toContainText("Follow-up done");
+  await expect(
+    page.getByRole("region", { name: "Timeline" }).locator("li").filter({ hasText: description }),
+  ).toContainText("Follow-up done");
 
   // Bring it back from the timeline.
   await page.getByRole("checkbox", { name: `Mark not done: ${description}` }).click();
@@ -68,7 +77,11 @@ test("edit and delete an activity", async ({ page, request }) => {
   await expect(timeline.getByText("Final version of the note")).toBeVisible();
   await expect(timeline.getByText("First draft of the note")).toHaveCount(0);
 
-  await timeline.locator("li").filter({ hasText: "Final version of the note" }).getByRole("button", { name: "Activity actions" }).click();
+  await timeline
+    .locator("li")
+    .filter({ hasText: "Final version of the note" })
+    .getByRole("button", { name: "Activity actions" })
+    .click();
   await page.getByRole("menuitem", { name: "Delete" }).click();
   await expect(page.getByRole("dialog")).toContainText("Delete this activity?");
   await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();

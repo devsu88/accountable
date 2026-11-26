@@ -11,15 +11,31 @@
   "scripts": {
     "dev": "concurrently -k -n api,web -c cyan,magenta \"uv run uvicorn backend.app.main:create_app --factory --reload --port 8000\" \"npm run dev -w frontend\"",
     "test": "npm run test:backend && npm run test:frontend && npm run test:e2e",
-    "test:backend": "uv run pytest backend/tests",
+    "test:backend": "uv run pytest backend/tests --cov --cov-report=term-missing:skip-covered --cov-fail-under=80",
     "test:frontend": "npm run test -w frontend",
     "test:e2e": "playwright test",
+    "check": "npm run check:static && npm test",
+    "check:quick": "npm run check:static && npm run test:backend && npm run test:frontend",
+    "check:static": "npm run check:frontend && npm run check:backend && npm run check:secrets",
+    "check:frontend": "prettier --check . && eslint . && npm run typecheck -w frontend",
+    "check:backend": "uv run ruff format --check backend && uv run ruff check backend && uv run ty check backend",
+    "check:secrets": "gitleaks dir . --config .gitleaks.toml --no-banner --redact && gitleaks git . --config .gitleaks.toml --no-banner --redact",
+    "format": "prettier --write . && uv run ruff format backend",
     "seed": "uv run python -m backend.app.seed",
     "pretest": "node scripts/check-node.mjs",
-    "predev": "node scripts/check-node.mjs"
+    "predev": "node scripts/check-node.mjs",
+    "precheck": "node scripts/check-node.mjs",
+    "precheck:quick": "node scripts/check-node.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.65.1",
-    "concurrently": "^9.2.5"
+    "concurrently": "^9.2.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "typescript-eslint": "^8.74.0"
   }
 }

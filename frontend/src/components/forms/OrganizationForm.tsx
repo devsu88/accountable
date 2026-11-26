@@ -28,7 +28,12 @@ export function OrganizationForm({ organization, onClose, onSaved }: Props) {
   const save = useSaveRecord<Organization>("organization");
   const { data: organizations = [] } = useOrganizations();
   const industries = [...new Set(organizations.map((o) => o.industry).filter(Boolean))].sort() as string[];
-  const { register, handleSubmit, setError, formState: { errors } } = useForm<Values>({
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<Values>({
     resolver: zodResolver(organizationSchema),
     mode: "onTouched",
     defaultValues: {
@@ -62,7 +67,12 @@ export function OrganizationForm({ organization, onClose, onSaved }: Props) {
   );
 
   return (
-    <FormDialog title={organization ? "Edit organization" : "Add organization"} onClose={onClose} onSubmit={submit} saving={save.isPending}>
+    <FormDialog
+      title={organization ? "Edit organization" : "Add organization"}
+      onClose={onClose}
+      onSubmit={submit}
+      saving={save.isPending}
+    >
       <Field label="Name" required error={errors.name?.message}>
         <input {...register("name")} autoComplete="off" />
       </Field>
@@ -73,7 +83,9 @@ export function OrganizationForm({ organization, onClose, onSaved }: Props) {
         <input {...register("industry")} list="industries" autoComplete="off" />
       </Field>
       <datalist id="industries">
-        {industries.map((i) => <option key={i} value={i} />)}
+        {industries.map((i) => (
+          <option key={i} value={i} />
+        ))}
       </datalist>
       <Field label="Notes" error={errors.notes?.message}>
         <textarea {...register("notes")} />

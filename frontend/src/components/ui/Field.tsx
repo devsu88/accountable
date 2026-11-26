@@ -24,18 +24,32 @@ export function Field({ label, required, error, hint, children }: Props) {
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error || hint ? messageId : undefined,
   };
-  const control = typeof children === "function" ? children(props) : isValidElement(children) ? cloneElement(children, props) : children;
+  const control =
+    typeof children === "function"
+      ? children(props)
+      : isValidElement(children)
+        ? cloneElement(children, props)
+        : children;
   return (
     <div className={styles.field}>
       <label htmlFor={id}>
         {label}
-        {required && <span className={styles.required} aria-hidden> *</span>}
+        {required && (
+          <span className={styles.required} aria-hidden>
+            {" "}
+            *
+          </span>
+        )}
       </label>
       {control as ReactNode}
       {error ? (
-        <p id={messageId} className={styles.error} role="alert">{error}</p>
+        <p id={messageId} className={styles.error} role="alert">
+          {error}
+        </p>
       ) : hint ? (
-        <p id={messageId} className={styles.hint}>{hint}</p>
+        <p id={messageId} className={styles.hint}>
+          {hint}
+        </p>
       ) : null}
     </div>
   );

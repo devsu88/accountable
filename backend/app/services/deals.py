@@ -15,8 +15,9 @@ def _query():
         organizations.c.name.label("organization_name"),
         contacts.c.name.label("contact_name"),
     ).select_from(
-        deals.join(organizations, organizations.c.id == deals.c.organization_id)
-        .outerjoin(contacts, contacts.c.id == deals.c.contact_id)
+        deals.join(organizations, organizations.c.id == deals.c.organization_id).outerjoin(
+            contacts, contacts.c.id == deals.c.contact_id
+        )
     )
 
 
@@ -43,35 +44,34 @@ def get(conn: Connection, deal_id: int) -> dict:
 
 
 def _check_refs(conn: Connection, organization_id: int | None, contact_id: int | None) -> None:
-    if organization_id is not None and conn.execute(
-        select(organizations.c.id).where(organizations.c.id == organization_id)
-    ).first() is None:
+    if (
+        organization_id is not None
+        and conn.execute(select(organizations.c.id).where(organizations.c.id == organization_id)).first() is None
+    ):
         raise invalid("organization_id", "Choose an existing organization")
-    if contact_id is not None and conn.execute(
-        select(contacts.c.id).where(contacts.c.id == contact_id)
-    ).first() is None:
+    if (
+        contact_id is not None
+        and conn.execute(select(contacts.c.id).where(contacts.c.id == contact_id)).first() is None
+    ):
         raise invalid("contact_id", "Choose an existing contact")
 
 
 def _record_stage_change(conn: Connection, deal_id: int, from_stage: str | None, to_stage: str) -> None:
-    conn.execute(insert(stage_changes).values(
-        deal_id=deal_id, from_stage=from_stage, to_stage=to_stage, changed_at=rules.now()
-    ))
+    conn.execute(
+        insert(stage_changes).values(deal_id=deal_id, from_stage=from_stage, to_stage=to_stage, changed_at=rules.now())
+    )
 
 
 def _column_ids(conn: Connection, stage: str, exclude: int) -> list[int]:
     query = (
-        select(deals.c.id).where(deals.c.stage == stage, deals.c.id != exclude)
-        .order_by(deals.c.position, deals.c.id)
+        select(deals.c.id).where(deals.c.stage == stage, deals.c.id != exclude).order_by(deals.c.position, deals.c.id)
     )
     return list(conn.execute(query).scalars())
 
 
 def _renumber(conn: Connection, ids: list[int]) -> None:
     for position, deal_id in enumerate(ids):
-        conn.execute(
-            update(deals).where(deals.c.id == deal_id, deals.c.position != position).values(position=position)
-        )
+        conn.execute(update(deals).where(deals.c.id == deal_id, deals.c.position != position).values(position=position))
 
 
 def _place(conn: Connection, deal_id: int, source: str, target: str, index: int) -> None:
@@ -98,8 +98,9 @@ def create(conn: Connection, data: dict) -> dict:
     _check_refs(conn, data["organization_id"], data.get("contact_id"))
     stage = data["stage"]
     values = {**data, **_stage_change_values(stage, data)}
-    result = conn.execute(insert(deals).values(**values, position=0, created_at=rules.now()))
-    deal_id = result.inserted_primary_key[0]
+    deal_id = conn.execute(
+        insert(deals).values(**values, position=0, created_at=rules.now()).returning(deals.c.id)
+    ).scalar_one()
     _place(conn, deal_id, stage, stage, 0)
     _record_stage_change(conn, deal_id, None, stage)
     return get(conn, deal_id)

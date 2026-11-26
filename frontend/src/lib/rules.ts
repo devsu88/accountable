@@ -22,11 +22,7 @@ export function isLate(stage: Stage, closeDate: string | null, today: string): b
 
 export type FollowUpState = "overdue" | "upcoming" | "later" | "done";
 
-export function followUpState(
-  followUpDate: string | null,
-  done: boolean,
-  today: string,
-): FollowUpState | null {
+export function followUpState(followUpDate: string | null, done: boolean, today: string): FollowUpState | null {
   if (!followUpDate) return null;
   if (done) return "done";
   if (followUpDate < today) return "overdue";

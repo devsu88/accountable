@@ -25,7 +25,15 @@ describe("Funnel", () => {
   });
 
   it("never shrinks a section out of sight", () => {
-    render(<Funnel data={[{ stage: "new", value: 100000, count: 1 }, { stage: "won", value: 1, count: 1 }]} height={200} />);
+    render(
+      <Funnel
+        data={[
+          { stage: "new", value: 100000, count: 1 },
+          { stage: "won", value: 1, count: 1 },
+        ]}
+        height={200}
+      />,
+    );
     expect(Number(screen.getByTestId("funnel-section-won").getAttribute("data-height"))).toBeGreaterThanOrEqual(18);
   });
 

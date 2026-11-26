@@ -56,7 +56,8 @@ export const getDeals = async (r: APIRequestContext): Promise<Deal[]> => (await 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getContacts = async (r: APIRequestContext): Promise<any[]> => (await r.get("/api/contacts")).json();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const getOrganizations = async (r: APIRequestContext): Promise<any[]> => (await r.get("/api/organizations")).json();
+export const getOrganizations = async (r: APIRequestContext): Promise<any[]> =>
+  (await r.get("/api/organizations")).json();
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const getDashboard = async (r: APIRequestContext): Promise<any> => (await r.get("/api/dashboard")).json();
 export const OPEN = ["new", "qualified", "proposal", "negotiation"];

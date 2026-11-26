@@ -16,16 +16,20 @@ def get(conn: Connection, activity_id: int) -> dict:
 
 
 def create(conn: Connection, data: dict) -> dict:
-    if data["contact_id"] is not None and conn.execute(
-        select(contacts.c.id).where(contacts.c.id == data["contact_id"])
-    ).first() is None:
+    if (
+        data["contact_id"] is not None
+        and conn.execute(select(contacts.c.id).where(contacts.c.id == data["contact_id"])).first() is None
+    ):
         raise invalid("contact_id", "Choose an existing contact")
-    if data["deal_id"] is not None and conn.execute(
-        select(deals.c.id).where(deals.c.id == data["deal_id"])
-    ).first() is None:
+    if (
+        data["deal_id"] is not None
+        and conn.execute(select(deals.c.id).where(deals.c.id == data["deal_id"])).first() is None
+    ):
         raise invalid("deal_id", "Choose an existing deal")
-    result = conn.execute(insert(activities).values(**data, created_at=rules.now()))
-    return get(conn, result.inserted_primary_key[0])
+    new_id = conn.execute(
+        insert(activities).values(**data, created_at=rules.now()).returning(activities.c.id)
+    ).scalar_one()
+    return get(conn, new_id)
 
 
 def patch(conn: Connection, activity_id: int, data: dict) -> dict:

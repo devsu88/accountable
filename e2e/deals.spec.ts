@@ -27,14 +27,26 @@ test("add a deal, search it, and sort by value and by close date", async ({ page
   await page.getByRole("searchbox").fill("");
 
   const values = (await getDeals(request)).map((d) => d.value);
-  await page.getByRole("columnheader", { name: /^Value/ }).getByRole("button").click();
+  await page
+    .getByRole("columnheader", { name: /^Value/ })
+    .getByRole("button")
+    .click();
   await expect(page.getByTestId("row").first()).toContainText(`$${Math.min(...values).toLocaleString("en-US")}`);
-  await page.getByRole("columnheader", { name: /^Value/ }).getByRole("button").click();
+  await page
+    .getByRole("columnheader", { name: /^Value/ })
+    .getByRole("button")
+    .click();
   await expect(page.getByTestId("row").first()).toContainText("$999,000");
 
-  await page.getByRole("columnheader", { name: /Close date/ }).getByRole("button").click();
+  await page
+    .getByRole("columnheader", { name: /Close date/ })
+    .getByRole("button")
+    .click();
   await expect(page.getByRole("columnheader", { name: /Close date/ })).toHaveAttribute("aria-sort", "ascending");
-  await page.getByRole("columnheader", { name: /Close date/ }).getByRole("button").click();
+  await page
+    .getByRole("columnheader", { name: /Close date/ })
+    .getByRole("button")
+    .click();
   await expect(page.getByTestId("row").first()).toContainText("Mar 1, 2027");
 });
 
@@ -42,7 +54,10 @@ test("changing the stage in the edit form changes the probability and the timeli
   const deal = (await getDeals(request)).find((d) => d.stage === "qualified")!;
   await page.goto(`/deals/${deal.id}`);
   await page.getByRole("button", { name: "Edit" }).click();
-  await page.getByRole("dialog").getByLabel(/^Stage/).selectOption("proposal");
+  await page
+    .getByRole("dialog")
+    .getByLabel(/^Stage/)
+    .selectOption("proposal");
   await expect(page.getByLabel(/^Probability/)).toHaveValue("50");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(toast(page, "Deal saved")).toBeVisible();
@@ -61,7 +76,10 @@ test("a typed probability is kept when the stage changes in the same save", asyn
   const deal = (await getDeals(request)).find((d) => d.stage === "new")!;
   await page.goto(`/deals/${deal.id}`);
   await page.getByRole("button", { name: "Edit" }).click();
-  await page.getByRole("dialog").getByLabel(/^Stage/).selectOption("negotiation");
+  await page
+    .getByRole("dialog")
+    .getByLabel(/^Stage/)
+    .selectOption("negotiation");
   await page.getByLabel(/^Probability/).fill("60");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(toast(page, "Deal saved")).toBeVisible();
@@ -90,8 +108,13 @@ test("delete a deal along with its activities", async ({ page, request }) => {
   const { deal, activities } = target!;
   await page.goto("/deals");
   await page.getByRole("searchbox").fill(deal.name);
-  await page.getByRole("button", { name: `Delete ${deal.name}` }).first().click();
-  await expect(page.getByRole("dialog")).toContainText(`This also deletes its ${activities} ${activities === 1 ? "activity" : "activities"}`);
+  await page
+    .getByRole("button", { name: `Delete ${deal.name}` })
+    .first()
+    .click();
+  await expect(page.getByRole("dialog")).toContainText(
+    `This also deletes its ${activities} ${activities === 1 ? "activity" : "activities"}`,
+  );
   await page.getByRole("dialog").getByRole("button", { name: "Delete" }).click();
   await expect(toast(page, "Deal deleted")).toBeVisible();
   expect((await getDeals(request)).find((d) => d.id === deal.id)).toBeUndefined();

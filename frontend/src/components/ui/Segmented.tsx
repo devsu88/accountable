@@ -9,8 +9,16 @@ interface Option<T extends string> {
 
 /** A row of mutually exclusive choices: the activity type switch and the table filters. */
 export function Segmented<T extends string>({
-  value, onChange, options, label,
-}: { value: T; onChange: (value: T) => void; options: Option<T>[]; label: string }) {
+  value,
+  onChange,
+  options,
+  label,
+}: {
+  value: T;
+  onChange: (value: T) => void;
+  options: Option<T>[];
+  label: string;
+}) {
   return (
     <div className={styles.group} role="radiogroup" aria-label={label}>
       {options.map((o) => (

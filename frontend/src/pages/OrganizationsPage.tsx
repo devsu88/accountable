@@ -15,13 +15,26 @@ const columns: ColumnDef<OrganizationListItem>[] = [
   {
     accessorKey: "name",
     header: "Name",
-    cell: ({ row }) => <Link to={`/organizations/${row.original.id}`} className={styles.nameCell}>{row.original.name}</Link>,
+    cell: ({ row }) => (
+      <Link to={`/organizations/${row.original.id}`} className={styles.nameCell}>
+        {row.original.name}
+      </Link>
+    ),
   },
   { accessorKey: "industry", header: "Industry", cell: ({ getValue }) => getValue<string | null>() ?? "" },
-  { accessorKey: "website", header: "Website", cell: ({ getValue }) => getValue<string | null>()?.replace(/^https?:\/\//, "") ?? "" },
+  {
+    accessorKey: "website",
+    header: "Website",
+    cell: ({ getValue }) => getValue<string | null>()?.replace(/^https?:\/\//, "") ?? "",
+  },
   { accessorKey: "contact_count", header: "Contacts", meta: { numeric: true } },
   { accessorKey: "open_deal_count", header: "Open deals", meta: { numeric: true } },
-  { accessorKey: "open_value", header: "Open value", meta: { numeric: true }, cell: ({ getValue }) => money(getValue<number>()) },
+  {
+    accessorKey: "open_value",
+    header: "Open value",
+    meta: { numeric: true },
+    cell: ({ getValue }) => money(getValue<number>()),
+  },
 ];
 
 export function OrganizationsPage() {
@@ -30,9 +43,16 @@ export function OrganizationsPage() {
   return (
     <>
       <PageHeader title="Organizations" subtitle="The businesses you sell to">
-        <Button onClick={() => forms.add("organization")}><Plus size={16} aria-hidden />Add organization</Button>
+        <Button onClick={() => forms.add("organization")}>
+          <Plus size={16} aria-hidden />
+          Add organization
+        </Button>
       </PageHeader>
-      {isLoading ? <Loading /> : isError ? <LoadFailed onRetry={() => refetch()} /> : (
+      {isLoading ? (
+        <Loading />
+      ) : isError ? (
+        <LoadFailed onRetry={() => refetch()} />
+      ) : (
         <DataTable
           data={data!}
           columns={columns}

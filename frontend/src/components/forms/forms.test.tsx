@@ -7,11 +7,39 @@ import { DealForm } from "./DealForm";
 import { OrganizationForm } from "./OrganizationForm";
 
 const orgs = [
-  { id: 1, name: "Acme", industry: null, website: null, notes: null, created_at: "", contact_count: 2, open_deal_count: 0, open_value: 0 },
-  { id: 2, name: "Globex", industry: null, website: null, notes: null, created_at: "", contact_count: 1, open_deal_count: 0, open_value: 0 },
+  {
+    id: 1,
+    name: "Acme",
+    industry: null,
+    website: null,
+    notes: null,
+    created_at: "",
+    contact_count: 2,
+    open_deal_count: 0,
+    open_value: 0,
+  },
+  {
+    id: 2,
+    name: "Globex",
+    industry: null,
+    website: null,
+    notes: null,
+    created_at: "",
+    contact_count: 1,
+    open_deal_count: 0,
+    open_value: 0,
+  },
 ];
 const contact = (id: number, name: string, organization_id: number) => ({
-  id, name, organization_id, organization_name: "", email: null, phone: null, job_title: null, status: "lead", created_at: "",
+  id,
+  name,
+  organization_id,
+  organization_name: "",
+  email: null,
+  phone: null,
+  job_title: null,
+  status: "lead",
+  created_at: "",
 });
 const contacts = [contact(1, "Ann at Acme", 1), contact(2, "Bob at Acme", 1), contact(3, "Cy at Globex", 2)];
 const base = { "/meta": META, "/organizations": orgs, "/contacts": contacts };
@@ -93,8 +121,19 @@ describe("deal form", () => {
   it("sends only the changed fields when editing, so a stage change gets the server's close-date rule", async () => {
     const user = userEvent.setup();
     const deal = {
-      id: 5, name: "Sale", organization_id: 1, organization_name: "Acme", contact_id: null, contact_name: null, stage: "qualified",
-      value: 1000, probability: 25, expected_revenue: 250, close_date: "2026-12-31", position: 0, created_at: "",
+      id: 5,
+      name: "Sale",
+      organization_id: 1,
+      organization_name: "Acme",
+      contact_id: null,
+      contact_name: null,
+      stage: "qualified",
+      value: 1000,
+      probability: 25,
+      expected_revenue: 250,
+      close_date: "2026-12-31",
+      position: 0,
+      created_at: "",
     };
     const calls = mockApi({ ...base, "PATCH /deals/5": { ...deal, stage: "won" } });
     renderApp(<DealForm deal={deal as never} onClose={() => {}} />);

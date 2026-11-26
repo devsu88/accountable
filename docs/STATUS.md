@@ -17,26 +17,29 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
   - **8, finish:** full test run, layout checked at 1440 and 1024 px.
 - Docs reorganized for future changes: `docs/spec.md` describes the whole product as it stands, and each change keeps its intent and plan in `docs/changes/<branch name>/`. The MVP's are in `docs/changes/mvp/`.
 - Coding standards written in `docs/STANDARDS.md`, from the spec, the stack and the MVP's code, and linked from `AGENTS.md`.
+- Checks: `npm run check` (Prettier, ESLint, `tsc`, ruff, ty, a complexity limit of 15, gitleaks, then `npm test` with at least 80% unit-test line coverage on each side), `npm run check:quick` (the same without the end-to-end tests) and `npm run format`. The code was fixed to pass them, and the frontend gained page tests (`frontend/src/pages/pages.test.tsx`) to reach its coverage.
 
 ## Tests
 
 | Suite | Command | Count |
 |---|---|---|
-| Backend (pytest) | `npm run test:backend` | 67 |
-| Frontend (Vitest) | `npm run test:frontend` | 47 |
+| Backend (pytest) | `npm run test:backend` | 67, 97% line coverage |
+| Frontend (Vitest) | `npm run test:frontend` | 71, 83% line coverage |
 | End to end (Playwright, installed Chrome) | `npm run test:e2e` | 38 |
 
-`npm test` runs all three.
+`npm test` runs all three. `npm run check` runs every check and then `npm test`.
 
 ## How to run
 
-You need Node 24 or later (`.nvmrc` says 26; run `nvm use`), [uv](https://docs.astral.sh/uv/), and Google Chrome (the end-to-end tests use it).
+You need Node 24 or later (`.nvmrc` says 26; run `nvm use`), [uv](https://docs.astral.sh/uv/), Google Chrome (the end-to-end tests use it), and [gitleaks](https://github.com/gitleaks/gitleaks) on the PATH for `npm run check`.
 
 ```
 npm install      # frontend and test tools
 uv sync          # backend
 npm run dev      # backend on :8000, frontend on :5173, open http://localhost:5173
 npm test         # all tests; they start their own servers and database
+npm run check    # every check, then all tests; check:quick skips the end-to-end tests
+npm run format   # fix the formatting
 npm run seed     # wipe the data and bring back the sample data (safe while the app runs)
 ```
 
@@ -52,6 +55,12 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 - On the pipeline, drag-and-drop with the mouse makes room for the card as you move. With the keyboard the columns hold still, and arrow keys move a card between columns (left and right) or within one (up and down). dnd-kit's own keyboard helper picked cards in the same column, so the board has its own small one.
 - Editing a deal sends only the fields that changed, so a stage change gets the server's close-date rule unless a date was typed in the same save.
 - The tables use TanStack Table v8 (the newest release, v9, has a different API).
+- ESLint is on version 9, because `eslint-plugin-jsx-a11y` doesn't support ESLint 10 yet.
+- The Combobox options carry the one inline lint exception, agreed on Nov 26, 2026: `jsx-a11y/click-events-have-key-events`. The keyboard picks options from the search box through `aria-activedescendant`, so the options never take focus.
+- Frontend coverage counts lines and statements, not functions and branches (agreed on Nov 26, 2026). Dragging cards on the board needs real layout, so it's covered by the end-to-end tests rather than the unit tests.
+- Backend coverage uses Python's `sys.monitoring` (`core = "sysmon"`); the older tracer made the 3,000-deal timing test fail.
+- gitleaks scans the working tree and the git history. It allows the git-ignored `.env` and skips third-party and generated folders (`.gitleaks.toml`).
+- ESLint's `react-hooks/incompatible-library` warns about TanStack Table's `useReactTable`. It's a warning about React Compiler, which the app doesn't use, so the check doesn't fail on it.
 
 ## Still to do
 

@@ -1,6 +1,12 @@
 import {
-  flexRender, getCoreRowModel, getFilteredRowModel, getSortedRowModel, useReactTable,
-  type ColumnDef, type Row, type SortingState,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type ColumnDef,
+  type Row,
+  type SortingState,
 } from "@tanstack/react-table";
 import { ArrowDown, ArrowUp, Pencil, Search, Trash2 } from "lucide-react";
 import { useState, type MouseEvent, type ReactNode } from "react";
@@ -56,7 +62,17 @@ function matchesSearch<T>(row: Row<T>, _id: string, query: string): boolean {
 }
 
 export function DataTable<T>({
-  data, columns, noun, initialSort, rowHref, rowLabel, onEdit, onDelete, onAdd, addLabel, toolbar,
+  data,
+  columns,
+  noun,
+  initialSort,
+  rowHref,
+  rowLabel,
+  onEdit,
+  onDelete,
+  onAdd,
+  addLabel,
+  toolbar,
 }: Props<T>) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
@@ -110,7 +126,13 @@ export function DataTable<T>({
         ) : rows.length === 0 ? (
           <EmptyState
             title={`No ${noun[1]} match`}
-            action={search ? <Button variant="secondary" onClick={() => setSearch("")}>Clear search</Button> : undefined}
+            action={
+              search ? (
+                <Button variant="secondary" onClick={() => setSearch("")}>
+                  Clear search
+                </Button>
+              ) : undefined
+            }
           >
             {search ? `Nothing matches “${search}”.` : "Nothing matches the current filter."}
           </EmptyState>
@@ -136,7 +158,11 @@ export function DataTable<T>({
                       </th>
                     );
                   })}
-                  {hasActions && <th className={styles.actionsHead}><span className="sr-only">Actions</span></th>}
+                  {hasActions && (
+                    <th className={styles.actionsHead}>
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  )}
                 </tr>
               ))}
             </thead>

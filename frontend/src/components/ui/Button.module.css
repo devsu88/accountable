@@ -1,21 +1,70 @@
 .button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px;
-  border: 0; border-radius: var(--radius-control); font-size: 14px; font-weight: 600; white-space: nowrap;
-  transition: background 120ms, box-shadow 120ms;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 120ms,
+    box-shadow 120ms;
 }
-.button:disabled { opacity: 0.55; cursor: not-allowed; }
-.primary { background: var(--primary); color: var(--ink); }
-.primary:hover:not(:disabled) { background: #05c394; }
-.secondary { background: var(--page); color: var(--ink); }
-.secondary:hover:not(:disabled) { background: var(--divider); }
-.ghost { background: transparent; color: var(--ink-muted); padding: 0 12px; }
-.ghost:hover:not(:disabled) { background: var(--page); color: var(--ink); }
-.danger { background: var(--alert); color: #fff; }
-.danger:hover:not(:disabled) { background: #e03a62; }
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.primary {
+  background: var(--primary);
+  color: var(--ink);
+}
+.primary:hover:not(:disabled) {
+  background: #05c394;
+}
+.secondary {
+  background: var(--page);
+  color: var(--ink);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--divider);
+}
+.ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0 12px;
+}
+.ghost:hover:not(:disabled) {
+  background: var(--page);
+  color: var(--ink);
+}
+.danger {
+  background: var(--alert);
+  color: #fff;
+}
+.danger:hover:not(:disabled) {
+  background: #e03a62;
+}
 
 .icon {
-  display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%;
-  background: transparent; color: var(--ink-muted); flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  flex: none;
 }
-.icon:hover:not(:disabled) { background: var(--page); color: var(--ink); }
-.icon:disabled { opacity: 0.5; cursor: not-allowed; }
+.icon:hover:not(:disabled) {
+  background: var(--page);
+  color: var(--ink);
+}
+.icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

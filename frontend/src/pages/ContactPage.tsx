@@ -41,11 +41,18 @@ export function ContactPage() {
       </PageHeader>
 
       <Panel>
-        <div className={styles.panelHead}><h2>Details</h2></div>
+        <div className={styles.panelHead}>
+          <h2>Details</h2>
+        </div>
         <Facts
           items={[
             { label: "Status", value: <StatusChip status={data.status} /> },
-            { label: "Organization", value: data.organization && <Link to={`/organizations/${data.organization.id}`}>{data.organization.name}</Link> },
+            {
+              label: "Organization",
+              value: data.organization && (
+                <Link to={`/organizations/${data.organization.id}`}>{data.organization.name}</Link>
+              ),
+            },
             { label: "Job title", value: data.job_title },
             { label: "Email", value: data.email && <a href={`mailto:${data.email}`}>{data.email}</a> },
             { label: "Phone", value: data.phone },
@@ -54,7 +61,9 @@ export function ContactPage() {
       </Panel>
 
       <Panel>
-        <div className={styles.panelHead}><h2>Deals</h2></div>
+        <div className={styles.panelHead}>
+          <h2>Deals</h2>
+        </div>
         <MiniTable
           rows={data.deals}
           empty="This contact isn't the main contact on any deal."
@@ -68,10 +77,16 @@ export function ContactPage() {
               cell: (d) =>
                 d.close_date ? (
                   <span className={isLate(d.stage, d.close_date, today) ? styles.late : undefined}>
-                    {isLate(d.stage, d.close_date, today) && <><LateChip />{" "}</>}
+                    {isLate(d.stage, d.close_date, today) && (
+                      <>
+                        <LateChip />{" "}
+                      </>
+                    )}
                     {formatDate(d.close_date)}
                   </span>
-                ) : "",
+                ) : (
+                  ""
+                ),
             },
           ]}
         />

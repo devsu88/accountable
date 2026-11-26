@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch, type DefaultValues } from "react-hook-form";
 import { z } from "zod";
 import { useContacts, useOrganizations, useSaveRecord } from "../../api/hooks";
 import { useMeta, useProbabilities } from "../../api/meta";
@@ -41,6 +41,25 @@ interface Props {
   onSaved?: (deal: Deal) => void;
 }
 
+/** The deal's own values when editing, falling back to the defaults it was opened with. */
+function initialValues(
+  deal: Deal | undefined,
+  defaults: DealDefaults | undefined,
+  probabilities: Record<Stage, number>,
+): DefaultValues<Values> {
+  const start = <K extends keyof DealDefaults>(key: K) => deal?.[key] ?? defaults?.[key];
+  const stage = start("stage") ?? "new";
+  return {
+    name: start("name") ?? "",
+    organization_id: start("organization_id"),
+    contact_id: start("contact_id") ?? null,
+    stage,
+    value: String(deal?.value ?? 0),
+    probability: String(deal?.probability ?? probabilities[stage]),
+    close_date: deal?.close_date ?? "",
+  };
+}
+
 export function DealForm({ deal, defaults, onClose, onSaved }: Props) {
   const toast = useToast();
   const meta = useMeta();
@@ -49,21 +68,19 @@ export function DealForm({ deal, defaults, onClose, onSaved }: Props) {
   const { data: organizations = [] } = useOrganizations();
   const { data: contacts = [] } = useContacts();
 
-  const stage = deal?.stage ?? defaults?.stage ?? "new";
-  const { register, control, handleSubmit, setError, setValue, watch, formState: { errors, dirtyFields } } = useForm<Values>({
+  const {
+    register,
+    control,
+    handleSubmit,
+    setError,
+    setValue,
+    formState: { errors, dirtyFields },
+  } = useForm<Values>({
     resolver: zodResolver(dealSchema),
     mode: "onTouched",
-    defaultValues: {
-      name: deal?.name ?? defaults?.name ?? "",
-      organization_id: deal?.organization_id ?? defaults?.organization_id,
-      contact_id: deal?.contact_id ?? defaults?.contact_id ?? null,
-      stage,
-      value: String(deal?.value ?? 0),
-      probability: String(deal?.probability ?? probabilities[stage]),
-      close_date: deal?.close_date ?? "",
-    },
+    defaultValues: initialValues(deal, defaults, probabilities),
   });
-  const organizationId = watch("organization_id");
+  const organizationId = useWatch({ control, name: "organization_id" });
 
   // The contact picker lists only the chosen organization's contacts. A deal's existing contact stays
   // listed, since the server allows a contact who has since moved to another organization.
@@ -151,10 +168,15 @@ export function DealForm({ deal, defaults, onClose, onSaved }: Props) {
         <Field label="Stage" required error={errors.stage?.message}>
           <select
             {...register("stage", {
-              onChange: (e) => setValue("probability", String(probabilities[e.target.value as Stage]), { shouldDirty: true }),
+              onChange: (e) =>
+                setValue("probability", String(probabilities[e.target.value as Stage]), { shouldDirty: true }),
             })}
           >
-            {meta.stages.map((s) => <option key={s.key} value={s.key}>{STAGE_NAMES[s.key]}</option>)}
+            {meta.stages.map((s) => (
+              <option key={s.key} value={s.key}>
+                {STAGE_NAMES[s.key]}
+              </option>
+            ))}
           </select>
         </Field>
         <Field label="Probability (%)" required error={errors.probability?.message}>

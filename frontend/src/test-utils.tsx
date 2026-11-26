@@ -1,7 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
-import type { ReactElement } from "react";
-import { MemoryRouter } from "react-router-dom";
+import { useState, type ReactElement, type ReactNode } from "react";
+import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router-dom";
+import { routes } from "./App";
 import { MetaProvider } from "./api/meta";
 import type { Meta } from "./api/types";
 import { ToastProvider } from "./components/ui/Toast";
@@ -32,7 +33,8 @@ export function mockApi(routes: Record<string, Handler>) {
       const method = init?.method ?? "GET";
       calls.push({ method, path, body: init?.body ? JSON.parse(String(init.body)) : undefined });
       const handler = routes[`${method} ${path}`] ?? routes[path];
-      if (handler === undefined) return new Response(JSON.stringify({ message: `no mock for ${method} ${path}` }), { status: 404 });
+      if (handler === undefined)
+        return new Response(JSON.stringify({ message: `no mock for ${method} ${path}` }), { status: 404 });
       const result = typeof handler === "function" ? (handler as (i?: RequestInit) => unknown)(init) : handler;
       if (result instanceof Response) return result;
       return new Response(JSON.stringify(result), { status: method === "POST" ? 201 : 200 });
@@ -41,15 +43,36 @@ export function mockApi(routes: Record<string, Handler>) {
   return calls;
 }
 
-export function renderApp(ui: ReactElement, { route = "/" }: { route?: string } = {}) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
-  return render(
+function Providers({ children }: { children: ReactNode }) {
+  const [client] = useState(
+    () => new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } }),
+  );
+  return (
     <QueryClientProvider client={client}>
       <ToastProvider>
         <MetaProvider loading={<p>loading meta</p>} failed={<p>meta failed</p>}>
-          <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+          {children}
         </MetaProvider>
       </ToastProvider>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
+}
+
+export function renderApp(ui: ReactElement, { route = "/" }: { route?: string } = {}) {
+  return render(
+    <Providers>
+      <MemoryRouter initialEntries={[route]}>{ui}</MemoryRouter>
+    </Providers>,
+  );
+}
+
+/** Renders the whole app, shell and all, at a path. */
+export function renderRoute(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(
+    <Providers>
+      <RouterProvider router={router} />
+    </Providers>,
+  );
+  return router;
 }

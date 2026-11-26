@@ -39,7 +39,14 @@ export function Funnel({ data, width = 680, height = 180 }: Props) {
                 d={`M${x0},${mid - a} C${bend},${mid - a} ${bend},${mid - b} ${x1},${mid - b} L${x1},${mid + b} C${bend},${mid + b} ${bend},${mid + a} ${x0},${mid + a} Z`}
                 fill="var(--stage)"
               />
-              <text x={x0 + 12} y={mid + 5} className="mono" fontSize="13" fontWeight="600" fill={d.stage === "won" ? "#fff" : "var(--ink)"}>
+              <text
+                x={x0 + 12}
+                y={mid + 5}
+                className="mono"
+                fontSize="13"
+                fontWeight="600"
+                fill={d.stage === "won" ? "#fff" : "var(--ink)"}
+              >
                 {d.count}
               </text>
             </g>
@@ -50,7 +57,9 @@ export function Funnel({ data, width = 680, height = 180 }: Props) {
         {data.map((d, i) => (
           <div key={d.stage} data-stage={d.stage}>
             <div className={styles.funName}>{STAGE_NAMES[d.stage]}</div>
-            <div className={`${styles.funValue} mono`} title={money(d.value)}>{shortMoney(d.value)}</div>
+            <div className={`${styles.funValue} mono`} title={money(d.value)}>
+              {shortMoney(d.value)}
+            </div>
             <div className={styles.funNote}>
               {i === 0
                 ? `${d.count} deals`

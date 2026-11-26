@@ -3,7 +3,7 @@ import pytest
 
 def test_validation(client, make):
     org = make.org()
-    post = lambda **kw: client.post("/api/deals", json={"name": "D", "organization_id": org["id"], **kw})  # noqa: E731
+    post = lambda **kw: client.post("/api/deals", json={"name": "D", "organization_id": org["id"], **kw})
     r = client.post("/api/deals", json={"name": "D"})
     assert r.status_code == 422 and r.json() == {"field": "organization_id", "message": "Choose an organization"}
     assert post(value=-1).json()["field"] == "value"
@@ -38,7 +38,9 @@ def test_stage_patch_sets_usual_probability(client, make):
 
 def test_stage_patch_keeps_typed_probability_and_close_date(client, make):
     deal = make.deal(make.org())
-    r = client.patch(f"/api/deals/{deal['id']}", json={"stage": "won", "probability": 90, "close_date": "2026-11-10"}).json()
+    r = client.patch(
+        f"/api/deals/{deal['id']}", json={"stage": "won", "probability": 90, "close_date": "2026-11-10"}
+    ).json()
     assert r["probability"] == 90 and r["close_date"] == "2026-11-10"
 
 

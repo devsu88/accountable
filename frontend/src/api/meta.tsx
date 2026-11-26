@@ -6,7 +6,15 @@ import type { Meta, Stage } from "./types";
 const MetaContext = createContext<Meta | null>(null);
 
 /** Holds the page back until the server has said what today is and what the stages are. */
-export function MetaProvider({ children, loading, failed }: { children: ReactNode; loading: ReactNode; failed: ReactNode }) {
+export function MetaProvider({
+  children,
+  loading,
+  failed,
+}: {
+  children: ReactNode;
+  loading: ReactNode;
+  failed: ReactNode;
+}) {
   const query = useQuery({ queryKey: ["meta"], queryFn: () => api.get<Meta>("/meta"), staleTime: 60_000 });
   if (query.data) return <MetaContext.Provider value={query.data}>{children}</MetaContext.Provider>;
   return query.isError ? failed : loading;

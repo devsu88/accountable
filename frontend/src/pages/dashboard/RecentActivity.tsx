@@ -10,7 +10,9 @@ function Entry({ entry }: { entry: TimelineEntry }) {
   if (entry.kind === "stage_change") {
     return (
       <li className={styles.ev}>
-        <span className={styles.pin}><ArrowRight size={12} aria-hidden /></span>
+        <span className={styles.pin}>
+          <ArrowRight size={12} aria-hidden />
+        </span>
         <div className={styles.evText}>
           <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
           <span style={{ color: "var(--ink-muted)", fontWeight: 400 }}> · {entry.organization_name}</span>
@@ -25,10 +27,16 @@ function Entry({ entry }: { entry: TimelineEntry }) {
   const Icon = ACTIVITY_ICONS[entry.type];
   return (
     <li className={styles.ev}>
-      <span className={styles.pin}><Icon size={11} aria-hidden /></span>
+      <span className={styles.pin}>
+        <Icon size={11} aria-hidden />
+      </span>
       <div className={styles.evText}>{entry.description}</div>
       <div className={styles.evSub}>
-        {entry.deal_id ? <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link> : <Link to={`/contacts/${entry.contact_id}`}>{entry.contact_name}</Link>}
+        {entry.deal_id ? (
+          <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
+        ) : (
+          <Link to={`/contacts/${entry.contact_id}`}>{entry.contact_name}</Link>
+        )}
         <time dateTime={entry.at}>{relativeDate(entry.at)}</time>
       </div>
     </li>
@@ -43,7 +51,9 @@ export function RecentActivity({ entries }: { entries: Dashboard["recent_activit
         <p className={styles.none}>Nothing has happened yet.</p>
       ) : (
         <ol className={styles.tl}>
-          {entries.map((e) => <Entry key={`${e.kind}${e.id}`} entry={e} />)}
+          {entries.map((e) => (
+            <Entry key={`${e.kind}${e.id}`} entry={e} />
+          ))}
         </ol>
       )}
     </Panel>

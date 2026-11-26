@@ -36,7 +36,9 @@ def test_future_date_is_rejected_but_today_is_fine(client, make):
     contact = make.contact()
     future = client.post("/api/activities", json=body(contact_id=contact["id"], happened_at="2026-11-27T09:00:00"))
     assert future.status_code == 422 and future.json()["field"] == "happened_at"
-    earlier_today = client.post("/api/activities", json=body(contact_id=contact["id"], happened_at="2026-11-25T00:01:00"))
+    earlier_today = client.post(
+        "/api/activities", json=body(contact_id=contact["id"], happened_at="2026-11-25T00:01:00")
+    )
     assert earlier_today.status_code == 201
 
 

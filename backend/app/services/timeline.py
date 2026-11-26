@@ -11,8 +11,9 @@ def _activity_query():
         deals.c.name.label("deal_name"),
         contacts.c.name.label("contact_name"),
     ).select_from(
-        activities.outerjoin(deals, deals.c.id == activities.c.deal_id)
-        .outerjoin(contacts, contacts.c.id == activities.c.contact_id)
+        activities.outerjoin(deals, deals.c.id == activities.c.deal_id).outerjoin(
+            contacts, contacts.c.id == activities.c.contact_id
+        )
     )
 
 
@@ -22,8 +23,9 @@ def _stage_change_query():
         deals.c.name.label("deal_name"),
         organizations.c.name.label("organization_name"),
     ).select_from(
-        stage_changes.join(deals, deals.c.id == stage_changes.c.deal_id)
-        .join(organizations, organizations.c.id == deals.c.organization_id)
+        stage_changes.join(deals, deals.c.id == stage_changes.c.deal_id).join(
+            organizations, organizations.c.id == deals.c.organization_id
+        )
     )
 
 
@@ -44,7 +46,9 @@ def merge(entries: list[dict], limit: int | None = None) -> list[dict]:
 
 def deal_timeline(conn: Connection, deal_id: int) -> list[dict]:
     entries = [activity_entry(r) for r in conn.execute(_activity_query().where(activities.c.deal_id == deal_id))]
-    entries += [stage_change_entry(r) for r in conn.execute(_stage_change_query().where(stage_changes.c.deal_id == deal_id))]
+    entries += [
+        stage_change_entry(r) for r in conn.execute(_stage_change_query().where(stage_changes.c.deal_id == deal_id))
+    ]
     return merge(entries)
 
 
@@ -53,5 +57,7 @@ def contact_timeline(conn: Connection, contact_id: int) -> list[dict]:
     deal_ids = select(deals.c.id).where(deals.c.contact_id == contact_id)
     own_or_deals = (activities.c.contact_id == contact_id) | activities.c.deal_id.in_(deal_ids)
     entries = [activity_entry(r) for r in conn.execute(_activity_query().where(own_or_deals))]
-    entries += [stage_change_entry(r) for r in conn.execute(_stage_change_query().where(stage_changes.c.deal_id.in_(deal_ids)))]
+    entries += [
+        stage_change_entry(r) for r in conn.execute(_stage_change_query().where(stage_changes.c.deal_id.in_(deal_ids)))
+    ]
     return merge(entries)

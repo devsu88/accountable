@@ -14,7 +14,8 @@ def _row(row):
 def list_all(conn: Connection) -> list[dict]:
     contact_counts = (
         select(contacts.c.organization_id.label("oid"), func.count().label("contact_count"))
-        .group_by(contacts.c.organization_id).subquery()
+        .group_by(contacts.c.organization_id)
+        .subquery()
     )
     open_deals = (
         select(
@@ -23,7 +24,8 @@ def list_all(conn: Connection) -> list[dict]:
             func.sum(deals.c.value).label("open_value"),
         )
         .where(deals.c.stage.in_(rules.OPEN_STAGES))
-        .group_by(deals.c.organization_id).subquery()
+        .group_by(deals.c.organization_id)
+        .subquery()
     )
     query = (
         select(
@@ -33,9 +35,9 @@ def list_all(conn: Connection) -> list[dict]:
             func.coalesce(open_deals.c.open_value, 0).label("open_value"),
         )
         .select_from(
-            organizations
-            .outerjoin(contact_counts, contact_counts.c.oid == organizations.c.id)
-            .outerjoin(open_deals, open_deals.c.oid == organizations.c.id)
+            organizations.outerjoin(contact_counts, contact_counts.c.oid == organizations.c.id).outerjoin(
+                open_deals, open_deals.c.oid == organizations.c.id
+            )
         )
         .order_by(func.lower(organizations.c.name), organizations.c.id)
     )
@@ -43,7 +45,8 @@ def list_all(conn: Connection) -> list[dict]:
 
 
 def get(conn: Connection, org_id: int) -> dict:
-    from . import contacts as contacts_service, deals as deals_service
+    from . import contacts as contacts_service
+    from . import deals as deals_service
 
     row = conn.execute(select(organizations).where(organizations.c.id == org_id)).first()
     if row is None:
@@ -56,8 +59,10 @@ def get(conn: Connection, org_id: int) -> dict:
 
 
 def create(conn: Connection, data: dict) -> dict:
-    result = conn.execute(insert(organizations).values(**data, created_at=rules.now()))
-    return get(conn, result.inserted_primary_key[0])
+    new_id = conn.execute(
+        insert(organizations).values(**data, created_at=rules.now()).returning(organizations.c.id)
+    ).scalar_one()
+    return get(conn, new_id)
 
 
 def patch(conn: Connection, org_id: int, data: dict) -> dict:
@@ -85,10 +90,12 @@ def delete_one(conn: Connection, org_id: int) -> None:
 def delete_impact(conn: Connection, org_id: int) -> dict:
     get_row(conn, org_id)
     deal_ids = select(deals.c.id).where(deals.c.organization_id == org_id)
-    count = lambda query: conn.execute(query).scalar_one()  # noqa: E731
+    count = lambda query: conn.execute(query).scalar_one()
     return {
         "deals": count(select(func.count()).select_from(deals).where(deals.c.organization_id == org_id)),
         "activities": count(select(func.count()).select_from(activities).where(activities.c.deal_id.in_(deal_ids))),
-        "stage_changes": count(select(func.count()).select_from(stage_changes).where(stage_changes.c.deal_id.in_(deal_ids))),
+        "stage_changes": count(
+            select(func.count()).select_from(stage_changes).where(stage_changes.c.deal_id.in_(deal_ids))
+        ),
         "contacts": count(select(func.count()).select_from(contacts).where(contacts.c.organization_id == org_id)),
     }

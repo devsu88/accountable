@@ -21,6 +21,14 @@ Each change has its own folder, `docs/changes/<branch name>/`, named after the g
 
 Read only the current change's folder, the one matching `git branch --show-current`. The other folders are past changes: don't read them. A change isn't finished until `docs/spec.md` describes the product with the change in place.
 
-## Tests
+## Checks and tests
 
-`npm test` runs every test (backend pytest, frontend Vitest, then end-to-end Playwright in Chrome) and exits non-zero if any of them fails. It starts its own servers and database, so nothing else needs to be running. Run it before finishing any piece of work, and fix failures until it passes.
+`npm run check` runs every check and exits non-zero if any of them fails. Run it before finishing any piece of work, and fix what it finds until it passes. Don't weaken a rule, disable it inline or lower a threshold to make it pass; if a rule doesn't suit the project, ask first. It runs:
+
+- Prettier and ESLint (recommended TypeScript, React Hooks and jsx-a11y rules) on the TypeScript, and `tsc` on the frontend
+- `ruff format`, `ruff check` and `ty` on the backend
+- a cyclomatic complexity limit of 15 per function (ESLint `complexity`, ruff `C901`)
+- gitleaks over the working tree and the git history
+- `npm test`: backend pytest, frontend Vitest, then end-to-end Playwright in Chrome. The unit tests must cover at least 80% of lines on each side. It starts its own servers and database, so nothing else needs to be running.
+
+`npm run check:quick` runs the same checks without the end-to-end tests, for quick feedback while working. `npm run format` fixes the formatting.

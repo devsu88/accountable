@@ -17,7 +17,11 @@ function Row({ entry, overdue }: { entry: ActivityEntry; overdue?: boolean }) {
         <div className={styles.fuText}>{entry.description}</div>
         <div className={styles.fuSub}>
           <Icon size={12} aria-hidden />
-          {entry.deal_id ? <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link> : <Link to={`/contacts/${entry.contact_id}`}>{entry.contact_name}</Link>}
+          {entry.deal_id ? (
+            <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
+          ) : (
+            <Link to={`/contacts/${entry.contact_id}`}>{entry.contact_name}</Link>
+          )}
         </div>
       </div>
       <div className={`${styles.due} ${overdue ? styles.overdue : ""}`}>{dueWording(entry.follow_up_date!, today)}</div>
@@ -25,17 +29,35 @@ function Row({ entry, overdue }: { entry: ActivityEntry; overdue?: boolean }) {
   );
 }
 
-function Group({ title, entries, overdue, none }: { title: string; entries: ActivityEntry[]; overdue?: boolean; none: string }) {
+function Group({
+  title,
+  entries,
+  overdue,
+  none,
+}: {
+  title: string;
+  entries: ActivityEntry[];
+  overdue?: boolean;
+  none: string;
+}) {
   return (
     <>
       <h3 className={`${styles.group} ${overdue ? styles.alert : ""}`} style={overdue ? undefined : { marginTop: 14 }}>
-        {title} <span className={`${styles.n} ${overdue ? "" : styles.calm}`} data-testid={`count-${overdue ? "overdue" : "upcoming"}`}>{entries.length}</span>
+        {title}{" "}
+        <span
+          className={`${styles.n} ${overdue ? "" : styles.calm}`}
+          data-testid={`count-${overdue ? "overdue" : "upcoming"}`}
+        >
+          {entries.length}
+        </span>
       </h3>
       {entries.length === 0 ? (
         <p className={styles.none}>{none}</p>
       ) : (
         <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-          {entries.map((e) => <Row key={e.id} entry={e} overdue={overdue} />)}
+          {entries.map((e) => (
+            <Row key={e.id} entry={e} overdue={overdue} />
+          ))}
         </ul>
       )}
     </>

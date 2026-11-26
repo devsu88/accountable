@@ -18,8 +18,12 @@ export function FormDialog({ title, onClose, onSubmit, saving, children }: Props
       <form onSubmit={onSubmit} noValidate className={styles.form}>
         {children}
         <DialogActions>
-          <Button variant="secondary" onClick={onClose}>Cancel</Button>
-          <Button type="submit" disabled={saving}>Save</Button>
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button type="submit" disabled={saving}>
+            Save
+          </Button>
         </DialogActions>
       </form>
     </Dialog>

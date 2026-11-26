@@ -8,59 +8,155 @@ import random
 import re
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from typing import Any
 
 from sqlalchemy import Engine, func, insert, select
 
 from . import config, db, rules
 
 ORGANIZATIONS = [
-    ("Northwind Fabrication", "Manufacturing"), ("Ironbridge Components", "Manufacturing"),
-    ("Halden Plastics", "Manufacturing"), ("Meridian Freight", "Logistics"),
-    ("Bluewater Logistics", "Logistics"), ("Cartwheel Distribution", "Logistics"),
-    ("Larkspur Clinics", "Healthcare"), ("Evergreen Care Group", "Healthcare"),
-    ("Summit Dental Partners", "Healthcare"), ("Fernhill Market", "Retail"),
-    ("Copperleaf Home Goods", "Retail"), ("Tidewater Outfitters", "Retail"),
-    ("Granite Ridge Advisors", "Finance"), ("Oakmont Credit Union", "Finance"),
-    ("Harbor Lane Insurance", "Finance"), ("Willow Creek Academy", "Education"),
-    ("Brightpath Learning", "Education"), ("Ashford Technical College", "Education"),
-    ("The Alder Hotel Group", "Hospitality"), ("Saltmarsh Catering", "Hospitality"),
-    ("Juniper Table Restaurants", "Hospitality"), ("Stonecrest Builders", "Construction"),
-    ("Redfern Civil Works", "Construction"), ("Pinegate Developments", "Construction"),
+    ("Northwind Fabrication", "Manufacturing"),
+    ("Ironbridge Components", "Manufacturing"),
+    ("Halden Plastics", "Manufacturing"),
+    ("Meridian Freight", "Logistics"),
+    ("Bluewater Logistics", "Logistics"),
+    ("Cartwheel Distribution", "Logistics"),
+    ("Larkspur Clinics", "Healthcare"),
+    ("Evergreen Care Group", "Healthcare"),
+    ("Summit Dental Partners", "Healthcare"),
+    ("Fernhill Market", "Retail"),
+    ("Copperleaf Home Goods", "Retail"),
+    ("Tidewater Outfitters", "Retail"),
+    ("Granite Ridge Advisors", "Finance"),
+    ("Oakmont Credit Union", "Finance"),
+    ("Harbor Lane Insurance", "Finance"),
+    ("Willow Creek Academy", "Education"),
+    ("Brightpath Learning", "Education"),
+    ("Ashford Technical College", "Education"),
+    ("The Alder Hotel Group", "Hospitality"),
+    ("Saltmarsh Catering", "Hospitality"),
+    ("Juniper Table Restaurants", "Hospitality"),
+    ("Stonecrest Builders", "Construction"),
+    ("Redfern Civil Works", "Construction"),
+    ("Pinegate Developments", "Construction"),
     ("Clearspan Roofing", "Construction"),
 ]
 NOTES = [
-    "Buys through a yearly budget cycle.", "Two sites, one shared back office.",
-    "Growing quickly and short on admin time.", "Prefers email over phone.",
-    "Referred by an existing customer.", "Replacing a system that is ten years old.",
-    "Decisions are made by a small committee.", None,
+    "Buys through a yearly budget cycle.",
+    "Two sites, one shared back office.",
+    "Growing quickly and short on admin time.",
+    "Prefers email over phone.",
+    "Referred by an existing customer.",
+    "Replacing a system that is ten years old.",
+    "Decisions are made by a small committee.",
+    None,
 ]
-FIRST = ["Alex", "Priya", "Marcus", "Elena", "Tom", "Grace", "Daniel", "Sofia", "Omar", "Hannah", "Luis",
-         "Mei", "Callum", "Nadia", "Victor", "Aisha", "Ben", "Rosa", "Kofi", "Ingrid", "Jamal", "Clara",
-         "Hugo", "Leila", "Sean", "Tara", "Felix", "Maya", "Ravi", "Julia"]
-LAST = ["Brennan", "Shah", "Okafor", "Lindqvist", "Hartley", "Moreno", "Chen", "Petrov", "Nguyen", "Walsh",
-        "Castillo", "Abbott", "Fischer", "Rahman", "Dubois", "Kowalski", "Mensah", "Ferreira", "Sato", "Doyle"]
-TITLES = ["Operations Manager", "Finance Director", "Office Manager", "Head of IT", "Managing Director",
-          "Procurement Lead", "Practice Manager", "Owner", "General Manager", "Project Manager"]
+FIRST = [
+    "Alex",
+    "Priya",
+    "Marcus",
+    "Elena",
+    "Tom",
+    "Grace",
+    "Daniel",
+    "Sofia",
+    "Omar",
+    "Hannah",
+    "Luis",
+    "Mei",
+    "Callum",
+    "Nadia",
+    "Victor",
+    "Aisha",
+    "Ben",
+    "Rosa",
+    "Kofi",
+    "Ingrid",
+    "Jamal",
+    "Clara",
+    "Hugo",
+    "Leila",
+    "Sean",
+    "Tara",
+    "Felix",
+    "Maya",
+    "Ravi",
+    "Julia",
+]
+LAST = [
+    "Brennan",
+    "Shah",
+    "Okafor",
+    "Lindqvist",
+    "Hartley",
+    "Moreno",
+    "Chen",
+    "Petrov",
+    "Nguyen",
+    "Walsh",
+    "Castillo",
+    "Abbott",
+    "Fischer",
+    "Rahman",
+    "Dubois",
+    "Kowalski",
+    "Mensah",
+    "Ferreira",
+    "Sato",
+    "Doyle",
+]
+TITLES = [
+    "Operations Manager",
+    "Finance Director",
+    "Office Manager",
+    "Head of IT",
+    "Managing Director",
+    "Procurement Lead",
+    "Practice Manager",
+    "Owner",
+    "General Manager",
+    "Project Manager",
+]
 DEAL_NAMES = [
-    "booking system rollout", "annual support plan", "fleet tracking pilot", "invoicing upgrade",
-    "stock management setup", "customer portal", "reporting dashboard", "staff scheduling tool",
-    "payments integration", "training programme", "site analytics", "managed hosting",
-    "data migration", "mobile ordering", "compliance audit tool",
+    "booking system rollout",
+    "annual support plan",
+    "fleet tracking pilot",
+    "invoicing upgrade",
+    "stock management setup",
+    "customer portal",
+    "reporting dashboard",
+    "staff scheduling tool",
+    "payments integration",
+    "training programme",
+    "site analytics",
+    "managed hosting",
+    "data migration",
+    "mobile ordering",
+    "compliance audit tool",
 ]
 NOTE_TEXT = [
-    "Reviewed requirements with the team", "Budget confirmed for this quarter",
-    "Waiting on legal review of the contract", "Decision maker is the operations director",
-    "Noted concern about onboarding time", "Agreed a pilot with two sites first",
+    "Reviewed requirements with the team",
+    "Budget confirmed for this quarter",
+    "Waiting on legal review of the contract",
+    "Decision maker is the operations director",
+    "Noted concern about onboarding time",
+    "Agreed a pilot with two sites first",
 ]
 CALL_TEXT = [
-    "Intro call, discussed current setup", "Walked through pricing options",
-    "Checked in on the proposal", "Called to confirm the demo time",
-    "Talked through security questions", "Spoke with finance about payment terms",
+    "Intro call, discussed current setup",
+    "Walked through pricing options",
+    "Checked in on the proposal",
+    "Called to confirm the demo time",
+    "Talked through security questions",
+    "Spoke with finance about payment terms",
 ]
 EMAIL_TEXT = [
-    "Sent revised proposal with 3-year pricing", "Sent case study and references",
-    "Shared the implementation timeline", "Sent contract for signature",
-    "Followed up on the open questions", "Sent meeting notes and next steps",
+    "Sent revised proposal with 3-year pricing",
+    "Sent case study and references",
+    "Shared the implementation timeline",
+    "Sent contract for signature",
+    "Followed up on the open questions",
+    "Sent meeting notes and next steps",
 ]
 TEXT_BY_TYPE = {"note": NOTE_TEXT, "call": CALL_TEXT, "email": EMAIL_TEXT}
 
@@ -97,7 +193,7 @@ def _path(rng: random.Random, final: str, furthest_open: str | None) -> list[str
         top = rules.OPEN_STAGES.index(final)
     steps = [rules.OPEN_STAGES[i] for i in range(top + 1)]
     if len(steps) > 1 and rng.random() < 0.3:
-        steps = steps[rng.randrange(1, len(steps)):]  # created further along
+        steps = steps[rng.randrange(1, len(steps)) :]  # created further along
     middle = [s for s in steps[1:-1] if rng.random() < 0.8]  # some deals skip stages on the way
     kept = [steps[0], *middle, *steps[-1:]] if len(steps) > 1 else steps
     return kept + ([final] if final in rules.CLOSED_STAGES else [])
@@ -116,7 +212,9 @@ def _build_deals(rng, today, now, orgs, contacts_by_org):
         specs.append(("won", first + timedelta(days=rng.randint(0, (last - first).days)), None))
     for back in LOST_MONTHS_BACK:
         first, last = _month_back(today, back)
-        specs.append(("lost", first + timedelta(days=rng.randint(0, (last - first).days)), rng.choice(rules.OPEN_STAGES)))
+        specs.append(
+            ("lost", first + timedelta(days=rng.randint(0, (last - first).days)), rng.choice(rules.OPEN_STAGES))
+        )
     rng.shuffle(specs)
 
     deals, changes = [], []
@@ -134,17 +232,27 @@ def _build_deals(rng, today, now, orgs, contacts_by_org):
             day = created_day if i == 0 else created_day + timedelta(days=round(span * i / (len(path) - 1)))
             if closing and i == len(path) - 1:
                 day = close
-            changes.append({
-                "deal_id": deal_id, "from_stage": path[i - 1] if i else None, "to_stage": stage,
-                "changed_at": _at(day, 9 + (i * 3) % 8, now),
-            })
-        deals.append({
-            "id": deal_id,
-            "name": f"{org['name'].removeprefix('The ').split()[0]} {rng.choice(DEAL_NAMES)}",
-            "organization_id": org["id"], "contact_id": contact_id, "stage": final,
-            "value": _value(rng), "probability": rules.USUAL_PROBABILITY[final],
-            "close_date": close, "created_at": _at(created_day, 9, now),
-        })
+            changes.append(
+                {
+                    "deal_id": deal_id,
+                    "from_stage": path[i - 1] if i else None,
+                    "to_stage": stage,
+                    "changed_at": _at(day, 9 + (i * 3) % 8, now),
+                }
+            )
+        deals.append(
+            {
+                "id": deal_id,
+                "name": f"{org['name'].removeprefix('The ').split()[0]} {rng.choice(DEAL_NAMES)}",
+                "organization_id": org["id"],
+                "contact_id": contact_id,
+                "stage": final,
+                "value": _value(rng),
+                "probability": rules.USUAL_PROBABILITY[final],
+                "close_date": close,
+                "created_at": _at(created_day, 9, now),
+            }
+        )
     next_position: dict[str, int] = {}
     for deal in deals:
         deal["position"] = next_position.get(deal["stage"], 0)
@@ -154,10 +262,10 @@ def _build_deals(rng, today, now, orgs, contacts_by_org):
 
 def _build_activities(rng, today, now, contacts, deals):
     follow_dates = (
-        [today - timedelta(days=d) for d in (1, 2, 3, 5, 8, 12)]                      # overdue
-        + [today + timedelta(days=d) for d in (0, 1, 2, 4, 6, 7)]                      # next 7 days
-        + [today + timedelta(days=d) for d in (10, 18, 30)]                            # later
-        + [today + timedelta(days=rng.randint(-25, 3)) for _ in range(10)]             # done
+        [today - timedelta(days=d) for d in (1, 2, 3, 5, 8, 12)]  # overdue
+        + [today + timedelta(days=d) for d in (0, 1, 2, 4, 6, 7)]  # next 7 days
+        + [today + timedelta(days=d) for d in (10, 18, 30)]  # later
+        + [today + timedelta(days=rng.randint(-25, 3)) for _ in range(10)]  # done
     )
     done_from = len(follow_dates) - 10
     open_deals = [d for d in deals if d["stage"] in rules.OPEN_STAGES]
@@ -173,15 +281,19 @@ def _build_activities(rng, today, now, contacts, deals):
             happened = datetime.combine(today - timedelta(days=rng.randint(0, 100)), time(rng.randint(9, 16), 30))
         if on_deal:
             happened = max(happened, parent["created_at"])
-        rows.append({
-            "id": i + 1, "type": kind,
-            "contact_id": None if on_deal else parent["id"],
-            "deal_id": parent["id"] if on_deal else None,
-            "description": rng.choice(TEXT_BY_TYPE[kind]),
-            "happened_at": min(happened, now),
-            "follow_up_date": follow, "done": bool(follow) and i >= done_from,
-            "created_at": min(happened, now),
-        })
+        rows.append(
+            {
+                "id": i + 1,
+                "type": kind,
+                "contact_id": None if on_deal else parent["id"],
+                "deal_id": parent["id"] if on_deal else None,
+                "description": rng.choice(TEXT_BY_TYPE[kind]),
+                "happened_at": min(happened, now),
+                "follow_up_date": follow,
+                "done": bool(follow) and i >= done_from,
+                "created_at": min(happened, now),
+            }
+        )
     return rows
 
 
@@ -190,9 +302,12 @@ def seed(engine: Engine) -> None:
     rng = random.Random(42)
     today, now = rules.today(), rules.now()
 
-    orgs = [
+    orgs: list[dict[str, Any]] = [
         {
-            "id": i, "name": name, "website": f"https://{_slug(name)}.example", "industry": industry,
+            "id": i,
+            "name": name,
+            "website": f"https://{_slug(name)}.example",
+            "industry": industry,
             "notes": rng.choice(NOTES),
             "created_at": datetime.combine(today - timedelta(days=rng.randint(60, 400)), time(9, 0)),
         }
@@ -209,13 +324,18 @@ def seed(engine: Engine) -> None:
         first, last = names[i]
         org = None if i in without_org else rng.choice(orgs)
         domain = _slug(org["name"]) if org else "inbox"
-        contacts.append({
-            "id": i + 1, "name": f"{first} {last}", "email": f"{first}.{last}@{domain}.example".lower(),
-            "phone": f"+1 555 01{rng.randint(0, 99):02d} {rng.randint(1000, 9999)}",
-            "job_title": rng.choice(TITLES), "organization_id": org["id"] if org else None,
-            "status": status,
-            "created_at": datetime.combine(today - timedelta(days=rng.randint(10, 380)), time(10, 0)),
-        })
+        contacts.append(
+            {
+                "id": i + 1,
+                "name": f"{first} {last}",
+                "email": f"{first}.{last}@{domain}.example".lower(),
+                "phone": f"+1 555 01{rng.randint(0, 99):02d} {rng.randint(1000, 9999)}",
+                "job_title": rng.choice(TITLES),
+                "organization_id": org["id"] if org else None,
+                "status": status,
+                "created_at": datetime.combine(today - timedelta(days=rng.randint(10, 380)), time(10, 0)),
+            }
+        )
         if org:
             contacts_by_org.setdefault(org["id"], []).append(i + 1)
 
@@ -224,8 +344,11 @@ def seed(engine: Engine) -> None:
 
     with engine.begin() as conn:
         for table, rows in (
-            (db.organizations, orgs), (db.contacts, contacts), (db.deals, deals),
-            (db.stage_changes, changes), (db.activities, activities),
+            (db.organizations, orgs),
+            (db.contacts, contacts),
+            (db.deals, deals),
+            (db.stage_changes, changes),
+            (db.activities, activities),
         ):
             conn.execute(insert(table), rows)
 

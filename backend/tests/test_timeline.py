@@ -6,7 +6,12 @@ def test_deal_timeline_merges_newest_first(client, make):
     entries = client.get(f"/api/deals/{deal['id']}/timeline").json()
     kinds = [(e["kind"], e.get("description") or e["to_stage"]) for e in entries]
     # both stage changes happen "now", which is after the two dated activities
-    assert kinds == [("stage_change", "qualified"), ("stage_change", "new"), ("activity", "Later"), ("activity", "First")]
+    assert kinds == [
+        ("stage_change", "qualified"),
+        ("stage_change", "new"),
+        ("activity", "Later"),
+        ("activity", "First"),
+    ]
     assert [e["at"] for e in entries] == sorted((e["at"] for e in entries), reverse=True)
 
 

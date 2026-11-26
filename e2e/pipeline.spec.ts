@@ -1,9 +1,24 @@
 import {
-  bottomOf, column, dragTo, dragWithKeyboard, expect, getDeals, isLate, lowerHalfOf, pickOption, test, toast, TODAY,
+  bottomOf,
+  column,
+  dragTo,
+  dragWithKeyboard,
+  expect,
+  getDeals,
+  isLate,
+  lowerHalfOf,
+  pickOption,
+  test,
+  toast,
+  TODAY,
 } from "./fixtures";
 
 const names = async (page: import("@playwright/test").Page, stage: string) =>
-  page.getByTestId(`column-${stage}`).getByTestId(/^card-/).locator("p:first-child").allTextContents();
+  page
+    .getByTestId(`column-${stage}`)
+    .getByTestId(/^card-/)
+    .locator("p:first-child")
+    .allTextContents();
 
 test("drag a card from Proposal to Negotiation", async ({ page, request }) => {
   const card = (await column(request, "proposal"))[0];
@@ -40,9 +55,9 @@ test("drag a card lower in its own column, and it keeps its place after a refres
   const lowerThird = page.getByTestId(`card-${before[2].id}`);
   await dragTo(page, page.getByTestId(`card-${before[0].id}`), await lowerHalfOf(lowerThird));
 
-  await expect.poll(async () => (await column(request, "qualified")).map((d) => d.id)).toEqual([
-    before[1].id, before[2].id, before[0].id, ...before.slice(3).map((d) => d.id),
-  ]);
+  await expect
+    .poll(async () => (await column(request, "qualified")).map((d) => d.id))
+    .toEqual([before[1].id, before[2].id, before[0].id, ...before.slice(3).map((d) => d.id)]);
   const shown = await names(page, "qualified");
   await page.reload();
   expect(await names(page, "qualified")).toEqual(shown);
@@ -76,9 +91,13 @@ test("drag a card to Won: the close date becomes today and the open totals drop"
 
   await expect(page.getByTestId("board-count")).toHaveText(String(openCount - 1));
   await expect(page.getByTestId("column-won").getByTestId(`card-${card.id}`)).toBeVisible();
-  await expect.poll(async () => (await getDeals(request)).find((d) => d.id === card.id)).toMatchObject({
-    stage: "won", close_date: TODAY, probability: 100,
-  });
+  await expect
+    .poll(async () => (await getDeals(request)).find((d) => d.id === card.id))
+    .toMatchObject({
+      stage: "won",
+      close_date: TODAY,
+      probability: 100,
+    });
 });
 
 test("add a deal with a column's + button: it starts at that stage, at the top", async ({ page, request }) => {
@@ -93,7 +112,12 @@ test("add a deal with a column's + button: it starts at that stage, at the top",
 
   const first = (await column(request, "proposal"))[0];
   expect(first.name).toBe("Zed pipeline add");
-  await expect(page.getByTestId("column-proposal").getByTestId(/^card-/).first()).toContainText("Zed pipeline add");
+  await expect(
+    page
+      .getByTestId("column-proposal")
+      .getByTestId(/^card-/)
+      .first(),
+  ).toContainText("Zed pipeline add");
 });
 
 test("late cards show the Late chip", async ({ page, request }) => {

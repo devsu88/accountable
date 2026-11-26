@@ -1,13 +1,62 @@
 .bar {
-  position: sticky; top: 16px; z-index: 20; display: flex; align-items: center; gap: 24px; background: var(--panel);
-  border-radius: var(--radius-dialog); padding: 10px 12px 10px 20px; box-shadow: var(--shadow-bar);
+  position: sticky;
+  top: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--panel);
+  border-radius: var(--radius-dialog);
+  padding: 10px 12px 10px 20px;
+  box-shadow: var(--shadow-bar);
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); }
-.brand:hover { text-decoration: none; }
-.mark { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
-.mark i { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
-.nav { display: flex; gap: 4px; margin-left: 12px; }
-.tab { padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 500; color: var(--ink-muted); }
-.tab:hover { background: var(--page); color: var(--ink); text-decoration: none; }
-.tab[aria-current="page"] { background: var(--ink); color: #fff; font-weight: 600; }
-.add { margin-left: auto; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.brand:hover {
+  text-decoration: none;
+}
+.mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.mark i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+}
+.tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.tab:hover {
+  background: var(--page);
+  color: var(--ink);
+  text-decoration: none;
+}
+.tab[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.add {
+  margin-left: auto;
+}

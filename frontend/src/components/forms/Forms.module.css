@@ -1,4 +1,20 @@
-.form { display: flex; flex-direction: column; gap: 16px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.inline { display: flex; flex-direction: column; gap: 14px; }
-.inlineActions { display: flex; justify-content: flex-end; gap: 8px; }
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.inline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.inlineActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

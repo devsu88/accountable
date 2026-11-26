@@ -39,9 +39,18 @@ export function DealPage() {
 
       <Panel>
         <div className={styles.figures} style={{ marginBottom: 20 }}>
-          <div className={styles.figure}><div className={styles.l}>Value</div><div className={styles.v}>{money(data.value)}</div></div>
-          <div className={styles.figure}><div className={styles.l}>Probability</div><div className={styles.v}>{percent(data.probability)}</div></div>
-          <div className={styles.figure}><div className={styles.l}>Expected revenue</div><div className={`${styles.v} ${styles.good}`}>{money(data.expected_revenue)}</div></div>
+          <div className={styles.figure}>
+            <div className={styles.l}>Value</div>
+            <div className={styles.v}>{money(data.value)}</div>
+          </div>
+          <div className={styles.figure}>
+            <div className={styles.l}>Probability</div>
+            <div className={styles.v}>{percent(data.probability)}</div>
+          </div>
+          <div className={styles.figure}>
+            <div className={styles.l}>Expected revenue</div>
+            <div className={`${styles.v} ${styles.good}`}>{money(data.expected_revenue)}</div>
+          </div>
           <div className={styles.figure}>
             <div className={styles.l}>Close date</div>
             <div className={`${styles.v} ${late ? styles.late : ""}`}>
@@ -52,8 +61,14 @@ export function DealPage() {
         </div>
         <Facts
           items={[
-            { label: "Organization", value: <Link to={`/organizations/${data.organization_id}`}>{data.organization_name}</Link> },
-            { label: "Main contact", value: data.contact_id && <Link to={`/contacts/${data.contact_id}`}>{data.contact_name}</Link> },
+            {
+              label: "Organization",
+              value: <Link to={`/organizations/${data.organization_id}`}>{data.organization_name}</Link>,
+            },
+            {
+              label: "Main contact",
+              value: data.contact_id && <Link to={`/contacts/${data.contact_id}`}>{data.contact_name}</Link>,
+            },
             { label: "Added", value: formatDate(data.created_at) },
           ]}
         />

@@ -32,7 +32,9 @@ function ActivityRow({ entry, showDeal }: { entry: ActivityEntry; showDeal: bool
   const Icon = ACTIVITY_ICONS[entry.type];
   return (
     <li className={styles.entry}>
-      <span className={styles.pin}><Icon size={12} aria-hidden /></span>
+      <span className={styles.pin}>
+        <Icon size={12} aria-hidden />
+      </span>
       <div className={styles.body}>
         <p className={styles.text}>
           <span className="sr-only">{ACTIVITY_LABELS[entry.type]}: </span>
@@ -40,18 +42,27 @@ function ActivityRow({ entry, showDeal }: { entry: ActivityEntry; showDeal: bool
         </p>
         <p className={styles.meta}>
           <time dateTime={entry.happened_at}>{formatDateTime(entry.happened_at)}</time>
-          {showDeal && entry.deal_id && <> · <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link></>}
+          {showDeal && entry.deal_id && (
+            <>
+              {" "}
+              · <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
+            </>
+          )}
           <FollowUpChip entry={entry} />
         </p>
       </div>
       {entry.follow_up_date && <FollowUpTick id={entry.id} done={entry.done} description={entry.description} />}
       <Menu.Root>
         <Menu.Trigger asChild>
-          <IconButton label="Activity actions"><MoreHorizontal size={16} aria-hidden /></IconButton>
+          <IconButton label="Activity actions">
+            <MoreHorizontal size={16} aria-hidden />
+          </IconButton>
         </Menu.Trigger>
         <Menu.Portal>
           <Menu.Content className={styles.menu} align="end" sideOffset={4}>
-            <Menu.Item className={styles.menuItem} onSelect={() => forms.edit("activity", entry)}>Edit</Menu.Item>
+            <Menu.Item className={styles.menuItem} onSelect={() => forms.edit("activity", entry)}>
+              Edit
+            </Menu.Item>
             <Menu.Item
               className={`${styles.menuItem} ${styles.danger}`}
               onSelect={() => forms.remove("activity", { id: entry.id, name: "this activity" })}
@@ -68,7 +79,11 @@ function ActivityRow({ entry, showDeal }: { entry: ActivityEntry; showDeal: bool
 /** Used by the timelines and the dashboard's recent activity: "Moved from A to B" with two chips. */
 export function StageChangeSummary({ change }: { change: StageChangeEntry }) {
   if (change.from_stage === null) {
-    return <>Created in <StageChip stage={change.to_stage} /></>;
+    return (
+      <>
+        Created in <StageChip stage={change.to_stage} />
+      </>
+    );
   }
   return (
     <>
@@ -84,15 +99,21 @@ export function StageChangeSummary({ change }: { change: StageChangeEntry }) {
 function StageChangeRow({ entry, showDeal }: { entry: StageChangeEntry; showDeal: boolean }) {
   return (
     <li className={`${styles.entry} ${styles.quiet}`}>
-      <span className={styles.pin}><ArrowRight size={12} aria-hidden /></span>
+      <span className={styles.pin}>
+        <ArrowRight size={12} aria-hidden />
+      </span>
       <div className={styles.body}>
         <p className={styles.change}>
           <StageChangeSummary change={entry} />
-          {showDeal && <>
-            <span aria-hidden>·</span>
-            <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
-          </>}
-          <time className={styles.when} dateTime={entry.at}>{formatDateTime(entry.at)}</time>
+          {showDeal && (
+            <>
+              <span aria-hidden>·</span>
+              <Link to={`/deals/${entry.deal_id}`}>{entry.deal_name}</Link>
+            </>
+          )}
+          <time className={styles.when} dateTime={entry.at}>
+            {formatDateTime(entry.at)}
+          </time>
         </p>
       </div>
     </li>

@@ -2,20 +2,41 @@ import { describe, expect, it } from "vitest";
 import type { Deal, Stage } from "../api/types";
 import { applyMove, boardTotals, fullIndex, toColumns, totals, visibleDeals } from "./board";
 
-const probabilities: Record<Stage, number> = { new: 10, qualified: 25, proposal: 50, negotiation: 75, won: 100, lost: 0 };
+const probabilities: Record<Stage, number> = {
+  new: 10,
+  qualified: 25,
+  proposal: 50,
+  negotiation: 75,
+  won: 100,
+  lost: 0,
+};
 const ctx = { today: "2026-11-25", probabilities };
 
 function deal(id: number, stage: Stage, position: number, value = 1000, extra: Partial<Deal> = {}): Deal {
   return {
-    id, name: `D${id}`, organization_id: 1, organization_name: "Acme", contact_id: null, contact_name: null,
-    stage, value, probability: probabilities[stage], expected_revenue: (value * probabilities[stage]) / 100,
-    close_date: null, position, created_at: "2026-01-01T00:00:00", ...extra,
+    id,
+    name: `D${id}`,
+    organization_id: 1,
+    organization_name: "Acme",
+    contact_id: null,
+    contact_name: null,
+    stage,
+    value,
+    probability: probabilities[stage],
+    expected_revenue: (value * probabilities[stage]) / 100,
+    close_date: null,
+    position,
+    created_at: "2026-01-01T00:00:00",
+    ...extra,
   };
 }
 
 const deals = [
-  deal(1, "qualified", 0), deal(2, "qualified", 1), deal(3, "qualified", 2),
-  deal(4, "proposal", 0, 4000), deal(5, "proposal", 1, 2000),
+  deal(1, "qualified", 0),
+  deal(2, "qualified", 1),
+  deal(3, "qualified", 2),
+  deal(4, "proposal", 0, 4000),
+  deal(5, "proposal", 1, 2000),
   deal(6, "won", 0, 9000, { close_date: "2026-11-01" }),
 ];
 const names = (list: Deal[], stage: Stage) => toColumns(list)[stage].map((d) => d.id);

@@ -58,8 +58,8 @@ def create_app(db_path: str | None = None, seed_new: bool = True) -> FastAPI:
 
         seed(app.state.engine)
 
-    app.add_exception_handler(RequestValidationError, _validation_response)
-    app.add_exception_handler(ApiError, _api_error_response)
+    app.exception_handler(RequestValidationError)(_validation_response)
+    app.exception_handler(ApiError)(_api_error_response)
     for module in (meta, organizations, contacts, deals, activities, dashboard):
         app.include_router(module.router, prefix="/api")
     if config.test_mode():
@@ -67,4 +67,3 @@ def create_app(db_path: str | None = None, seed_new: bool = True) -> FastAPI:
 
         app.include_router(testing.router, prefix="/api")
     return app
-

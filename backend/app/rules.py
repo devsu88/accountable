@@ -1,11 +1,18 @@
 """Every date rule and every list of fixed values lives here and nowhere else."""
 
 from datetime import date, datetime, timedelta
+from typing import TypedDict
 
 from . import config
 
-# key, name, usual probability
-STAGES = [
+
+class Stage(TypedDict):
+    key: str
+    name: str
+    probability: int  # the usual probability
+
+
+STAGES: list[Stage] = [
     {"key": "new", "name": "New", "probability": 10},
     {"key": "qualified", "name": "Qualified", "probability": 25},
     {"key": "proposal", "name": "Proposal", "probability": 50},

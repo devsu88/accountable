@@ -14,9 +14,24 @@ export function PipelinePage() {
       <PageHeader title="Pipeline" subtitle="Drag a card to change its stage or its place in a column">
         {totals && (
           <div className={styles.figures}>
-            <div className={styles.figure}><div className={styles.l}>Open value</div><div className={styles.v} title={money(totals.value)} data-testid="board-value">{shortMoney(totals.value)}</div></div>
-            <div className={styles.figure}><div className={styles.l}>Expected revenue</div><div className={`${styles.v} ${styles.good}`} title={money(totals.expected)} data-testid="board-expected">{shortMoney(totals.expected)}</div></div>
-            <div className={styles.figure}><div className={styles.l}>Open deals</div><div className={styles.v} data-testid="board-count">{totals.count}</div></div>
+            <div className={styles.figure}>
+              <div className={styles.l}>Open value</div>
+              <div className={styles.v} title={money(totals.value)} data-testid="board-value">
+                {shortMoney(totals.value)}
+              </div>
+            </div>
+            <div className={styles.figure}>
+              <div className={styles.l}>Expected revenue</div>
+              <div className={`${styles.v} ${styles.good}`} title={money(totals.expected)} data-testid="board-expected">
+                {shortMoney(totals.expected)}
+              </div>
+            </div>
+            <div className={styles.figure}>
+              <div className={styles.l}>Open deals</div>
+              <div className={styles.v} data-testid="board-count">
+                {totals.count}
+              </div>
+            </div>
           </div>
         )}
       </PageHeader>

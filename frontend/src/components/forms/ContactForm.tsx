@@ -26,11 +26,26 @@ type Values = z.infer<typeof contactSchema>;
 const FIELDS = ["name", "email", "phone", "job_title", "organization_id", "status"];
 const STATUS_LABELS: Record<ContactStatus, string> = { lead: "Lead", qualified: "Qualified", customer: "Customer" };
 
+type ContactDefaults = Partial<Pick<Contact, "organization_id" | "status">>;
+
 interface Props {
   contact?: Contact;
-  defaults?: Partial<Pick<Contact, "organization_id" | "status">>;
+  defaults?: ContactDefaults;
   onClose: () => void;
   onSaved?: (contact: Contact) => void;
+}
+
+/** The contact's own values when editing, falling back to the defaults it was opened with. */
+function initialValues(contact: Contact | undefined, defaults: ContactDefaults | undefined): Values {
+  const text = (key: "name" | "email" | "phone" | "job_title") => contact?.[key] ?? "";
+  return {
+    name: text("name"),
+    email: text("email"),
+    phone: text("phone"),
+    job_title: text("job_title"),
+    organization_id: contact?.organization_id ?? defaults?.organization_id ?? null,
+    status: contact?.status ?? defaults?.status ?? "lead",
+  };
 }
 
 export function ContactForm({ contact, defaults, onClose, onSaved }: Props) {
@@ -38,17 +53,16 @@ export function ContactForm({ contact, defaults, onClose, onSaved }: Props) {
   const meta = useMeta();
   const save = useSaveRecord<Contact>("contact");
   const { data: organizations = [] } = useOrganizations();
-  const { register, control, handleSubmit, setError, formState: { errors } } = useForm<Values>({
+  const {
+    register,
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors },
+  } = useForm<Values>({
     resolver: zodResolver(contactSchema),
     mode: "onTouched",
-    defaultValues: {
-      name: contact?.name ?? "",
-      email: contact?.email ?? "",
-      phone: contact?.phone ?? "",
-      job_title: contact?.job_title ?? "",
-      organization_id: contact?.organization_id ?? defaults?.organization_id ?? null,
-      status: contact?.status ?? defaults?.status ?? "lead",
-    },
+    defaultValues: initialValues(contact, defaults),
   });
 
   const submit = handleSubmit((values) =>
@@ -76,7 +90,12 @@ export function ContactForm({ contact, defaults, onClose, onSaved }: Props) {
   );
 
   return (
-    <FormDialog title={contact ? "Edit contact" : "Add contact"} onClose={onClose} onSubmit={submit} saving={save.isPending}>
+    <FormDialog
+      title={contact ? "Edit contact" : "Add contact"}
+      onClose={onClose}
+      onSubmit={submit}
+      saving={save.isPending}
+    >
       <Field label="Name" required error={errors.name?.message}>
         <input {...register("name")} autoComplete="off" />
       </Field>
@@ -94,27 +113,31 @@ export function ContactForm({ contact, defaults, onClose, onSaved }: Props) {
         </Field>
         <Field label="Status" required error={errors.status?.message}>
           <select {...register("status")}>
-            {meta.contact_statuses.map((s) => <option key={s} value={s}>{STATUS_LABELS[s]}</option>)}
+            {meta.contact_statuses.map((s) => (
+              <option key={s} value={s}>
+                {STATUS_LABELS[s]}
+              </option>
+            ))}
           </select>
         </Field>
       </div>
       <Field label="Organization" error={errors.organization_id?.message}>
         {(aria) => (
-        <Controller
-          control={control}
-          name="organization_id"
-          render={({ field }) => (
-            <Combobox
-              {...aria}
-              value={field.value}
-              onChange={field.onChange}
-              onBlur={field.onBlur}
-              options={organizations.map((o) => ({ id: o.id, label: o.name }))}
-              placeholder="No organization"
-              clearLabel="No organization"
-            />
-          )}
-        />
+          <Controller
+            control={control}
+            name="organization_id"
+            render={({ field }) => (
+              <Combobox
+                {...aria}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                options={organizations.map((o) => ({ id: o.id, label: o.name }))}
+                placeholder="No organization"
+                clearLabel="No organization"
+              />
+            )}
+          />
         )}
       </Field>
     </FormDialog>

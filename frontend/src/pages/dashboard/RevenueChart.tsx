@@ -12,7 +12,9 @@ function Tip({ active, payload }: { active?: boolean; payload?: { payload: Month
     <div className={styles.tip}>
       <div>{m.label}</div>
       <b>{money(m.revenue)}</b>
-      <div>{m.won_count} {m.won_count === 1 ? "deal" : "deals"} won</div>
+      <div>
+        {m.won_count} {m.won_count === 1 ? "deal" : "deals"} won
+      </div>
     </div>
   );
 }
@@ -44,7 +46,15 @@ export function RevenueChart({ months }: { months: Month[] }) {
             </defs>
             <CartesianGrid vertical={false} stroke="var(--divider)" />
             <XAxis dataKey="label" tickLine={false} axisLine={false} tick={tick} />
-            <YAxis ticks={ticks} domain={[0, ticks[4]]} tickLine={false} axisLine={false} tick={tick} tickFormatter={shortMoney} width={56} />
+            <YAxis
+              ticks={ticks}
+              domain={[0, ticks[4]]}
+              tickLine={false}
+              axisLine={false}
+              tick={tick}
+              tickFormatter={shortMoney}
+              width={56}
+            />
             <Tooltip content={<Tip />} cursor={{ stroke: "var(--divider)" }} />
             <Area
               type="monotone"

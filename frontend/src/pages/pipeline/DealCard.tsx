@@ -17,7 +17,8 @@ interface ViewProps extends HTMLAttributes<HTMLDivElement> {
 
 /** What a card looks like. The sortable and the drag overlay both use it. */
 export const DealCardView = forwardRef<HTMLDivElement, ViewProps>(function DealCardView(
-  { deal, lifted, placeholder, className, ...rest }, ref,
+  { deal, lifted, placeholder, className, ...rest },
+  ref,
 ) {
   const late = isLate(deal.stage, deal.close_date, useToday());
   return (
@@ -27,7 +28,9 @@ export const DealCardView = forwardRef<HTMLDivElement, ViewProps>(function DealC
       data-testid={`card-${deal.id}`}
       data-late={late}
       aria-label={`${deal.name}, ${deal.organization_name}`}
-      className={[styles.card, lifted && styles.lifted, placeholder && styles.placeholder, className].filter(Boolean).join(" ")}
+      className={[styles.card, lifted && styles.lifted, placeholder && styles.placeholder, className]
+        .filter(Boolean)
+        .join(" ")}
       {...rest}
     >
       <div className={styles.cardTop}>
@@ -37,10 +40,16 @@ export const DealCardView = forwardRef<HTMLDivElement, ViewProps>(function DealC
         </div>
         {late && <LateChip />}
       </div>
-      <p className={`${styles.value} mono`} title={money(deal.value)}>{money(deal.value)}</p>
-      <div className={styles.meter} aria-hidden><i style={{ width: `${Math.max(deal.probability, 3)}%` }} /></div>
+      <p className={`${styles.value} mono`} title={money(deal.value)}>
+        {money(deal.value)}
+      </p>
+      <div className={styles.meter} aria-hidden>
+        <i style={{ width: `${Math.max(deal.probability, 3)}%` }} />
+      </div>
       <div className={styles.foot}>
-        <span className={late ? styles.lateDate : undefined}>{deal.close_date ? formatDate(deal.close_date) : "No close date"}</span>
+        <span className={late ? styles.lateDate : undefined}>
+          {deal.close_date ? formatDate(deal.close_date) : "No close date"}
+        </span>
         <span className="mono">{percent(deal.probability)}</span>
       </div>
     </div>

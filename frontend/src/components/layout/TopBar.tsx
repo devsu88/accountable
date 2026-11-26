@@ -17,7 +17,9 @@ export function TopBar() {
   return (
     <header className={styles.bar}>
       <Link to="/" className={styles.brand} aria-label="Accountable home">
-        <span className={styles.mark} aria-hidden><i /></span>
+        <span className={styles.mark} aria-hidden>
+          <i />
+        </span>
         Accountable
       </Link>
       <nav className={styles.nav} aria-label="Sections">

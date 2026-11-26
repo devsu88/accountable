@@ -20,12 +20,16 @@ export function DashboardPage() {
   const subtitle = [
     formatLongDate(data.today),
     overdue > 0 && `${overdue} ${overdue === 1 ? "follow-up is" : "follow-ups are"} overdue`,
-  ].filter(Boolean).join(" · ");
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <>
       <PageHeader title={greeting(new Date())} subtitle={subtitle}>
-        <span className={styles.period}><span className={styles.periodInner}>Last 12 months</span></span>
+        <span className={styles.period}>
+          <span className={styles.periodInner}>Last 12 months</span>
+        </span>
       </PageHeader>
       <HeroPanel data={data} />
       <div className={`${styles.row} ${styles.row2}`}>
@@ -36,10 +40,16 @@ export function DashboardPage() {
         <Panel>
           <PanelTitle
             title="Deals won and lost"
-            note={<span className={styles.keys}>
-              <span><i className={styles.dot} style={{ background: "var(--ink)" }} /> Won</span>
-              <span><i className={styles.dot} style={{ background: "var(--neutral)" }} /> Lost</span>
-            </span>}
+            note={
+              <span className={styles.keys}>
+                <span>
+                  <i className={styles.dot} style={{ background: "var(--ink)" }} /> Won
+                </span>
+                <span>
+                  <i className={styles.dot} style={{ background: "var(--neutral)" }} /> Lost
+                </span>
+              </span>
+            }
           />
           <WonLostChart months={data.months} />
         </Panel>

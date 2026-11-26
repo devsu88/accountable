@@ -36,7 +36,10 @@ test("edit a contact to customer", async ({ page, request }) => {
   await page.goto("/contacts");
   await page.getByRole("searchbox").fill(lead.name);
   await page.getByRole("button", { name: `Edit ${lead.name}` }).click();
-  await page.getByRole("dialog").getByLabel(/^Status/).selectOption("customer");
+  await page
+    .getByRole("dialog")
+    .getByLabel(/^Status/)
+    .selectOption("customer");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(toast(page, "Contact saved")).toBeVisible();
   await page.reload();
@@ -44,9 +47,14 @@ test("edit a contact to customer", async ({ page, request }) => {
   await expect(page.getByTestId("row").first().getByText("Customer", { exact: true })).toBeVisible();
 });
 
-test("a contact's page shows their organization, deals, and timeline entries from their deals", async ({ page, request }) => {
+test("a contact's page shows their organization, deals, and timeline entries from their deals", async ({
+  page,
+  request,
+}) => {
   const deals = await getDeals(request);
-  const contact = (await getContacts(request)).find((c) => c.organization_id && deals.some((d) => d.contact_id === c.id))!;
+  const contact = (await getContacts(request)).find(
+    (c) => c.organization_id && deals.some((d) => d.contact_id === c.id),
+  )!;
   const theirs = deals.filter((d) => d.contact_id === contact.id);
 
   await page.goto(`/contacts/${contact.id}`);
@@ -85,5 +93,7 @@ test("a contact can be given an organization from the picker", async ({ page, re
   await pickOption(page, /Organization/, org.name);
   await page.getByRole("button", { name: "Save" }).click();
   await expect(toast(page, "Contact saved")).toBeVisible();
-  await expect.poll(async () => (await getContacts(request)).find((c) => c.id === lead.id).organization_id).toBe(org.id);
+  await expect
+    .poll(async () => (await getContacts(request)).find((c) => c.id === lead.id).organization_id)
+    .toBe(org.id);
 });

@@ -26,6 +26,12 @@ export function LateChip() {
   return <span className={`${styles.chip} ${styles.late}`}>Late</span>;
 }
 
-export function PlainChip({ children, tone = "calm" }: { children: React.ReactNode; tone?: "calm" | "alert" | "good" }) {
+export function PlainChip({
+  children,
+  tone = "calm",
+}: {
+  children: React.ReactNode;
+  tone?: "calm" | "alert" | "good";
+}) {
   return <span className={`${styles.chip} ${styles[tone]}`}>{children}</span>;
 }

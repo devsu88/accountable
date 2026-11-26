@@ -1,0 +1,14 @@
+# Secret scan for `npm run check`. Uses gitleaks' default rules.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "The git-ignored local env file, and third-party or generated folders"
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.venv/''',
+  '''(^|/)__pycache__/''',
+  '''(^|/)\.(pytest|ruff)_cache/''',
+  '''(^|/)(test-results|playwright-report|coverage|dist)/''',
+]

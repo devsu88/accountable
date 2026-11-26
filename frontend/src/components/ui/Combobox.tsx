@@ -30,16 +30,16 @@ export function Combobox({ id, value, onChange, options, placeholder, clearLabel
   const [active, setActive] = useState(0);
   const listId = useId();
   const activeRef = useRef<HTMLLIElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
     const matches = options.filter((o) => `${o.label} ${o.hint ?? ""}`.toLowerCase().includes(q));
-    return clearLabel && !q ? [{ id: null, label: clearLabel } as { id: number | null; label: string; hint?: string }, ...matches] : matches;
+    return clearLabel && !q
+      ? [{ id: null, label: clearLabel } as { id: number | null; label: string; hint?: string }, ...matches]
+      : matches;
   }, [options, query, clearLabel]);
 
-  useEffect(() => {
-    setActive(0);
-  }, [query, open]);
   useEffect(() => {
     activeRef.current?.scrollIntoView({ block: "nearest" });
   }, [active]);
@@ -65,7 +65,16 @@ export function Combobox({ id, value, onChange, options, placeholder, clearLabel
   };
 
   return (
-    <Popover.Root open={open} onOpenChange={(next) => { setOpen(next); if (next) setQuery(""); else onBlur?.(); }}>
+    <Popover.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) {
+          setQuery("");
+          setActive(0);
+        } else onBlur?.();
+      }}
+    >
       <Popover.Trigger asChild>
         <button
           id={id}
@@ -84,13 +93,25 @@ export function Combobox({ id, value, onChange, options, placeholder, clearLabel
         </button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content className={styles.content} align="start" sideOffset={4} onKeyDown={onKeyDown}>
+        <Popover.Content
+          className={styles.content}
+          align="start"
+          sideOffset={4}
+          onKeyDown={onKeyDown}
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            searchRef.current?.focus();
+          }}
+        >
           <div className={styles.search}>
             <Search size={14} aria-hidden />
             <input
-              autoFocus
+              ref={searchRef}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setActive(0);
+              }}
               placeholder="Search"
               aria-label="Search"
               aria-controls={listId}
@@ -100,6 +121,9 @@ export function Combobox({ id, value, onChange, options, placeholder, clearLabel
           <ul id={listId} role="listbox" className={styles.list}>
             {items.length === 0 && <li className={styles.none}>Nothing matches</li>}
             {items.map((item, index) => (
+              // The keyboard picks options from the search box (arrow keys and Enter, with
+              // aria-activedescendant), so options never take focus and need no key handler of their own.
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events
               <li
                 key={item.id ?? "none"}
                 id={`${listId}-${index}`}

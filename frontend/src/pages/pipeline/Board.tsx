@@ -1,6 +1,15 @@
 import {
-  closestCorners, DndContext, DragOverlay, KeyboardSensor, PointerSensor, useSensor, useSensors,
-  type DragEndEvent, type DragOverEvent, type DragStartEvent, type KeyboardCoordinateGetter,
+  closestCorners,
+  DndContext,
+  DragOverlay,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
+  type KeyboardCoordinateGetter,
 } from "@dnd-kit/core";
 import { useMemo, useState } from "react";
 import { useMoveDeal } from "../../api/hooks";
@@ -22,7 +31,10 @@ const columnCoordinates: KeyboardCoordinateGetter = (event, { context: { collisi
   if (!collisionRect) return undefined;
   const columns = ALL_STAGES.map((stage) => droppableRects.get(`col:${stage}`)).filter((r) => r !== undefined);
   const centre = collisionRect.left + collisionRect.width / 2;
-  const at = Math.max(0, columns.findIndex((r) => centre >= r.left && centre <= r.left + r.width));
+  const at = Math.max(
+    0,
+    columns.findIndex((r) => centre >= r.left && centre <= r.left + r.width),
+  );
   const inside = (column: (typeof columns)[number], top: number) =>
     Math.min(Math.max(top, column.top), Math.max(column.top, column.top + column.height - collisionRect.height));
   const step = collisionRect.height + 8;
@@ -34,7 +46,10 @@ const columnCoordinates: KeyboardCoordinateGetter = (event, { context: { collisi
   }
   if (event.code === "ArrowDown" || event.code === "ArrowUp") {
     event.preventDefault();
-    return { x: collisionRect.left, y: inside(columns[at], collisionRect.top + (event.code === "ArrowDown" ? step : -step)) };
+    return {
+      x: collisionRect.left,
+      y: inside(columns[at], collisionRect.top + (event.code === "ArrowDown" ? step : -step)),
+    };
   }
   return undefined;
 };
@@ -60,7 +75,10 @@ export function Board({ deals }: { deals: Deal[] }) {
 
   const base = useMemo(() => toColumns(deals), [deals]);
   const shown = useMemo(
-    () => (activeId !== null && target && !byKeyboard ? applyMove(deals, activeId, target.stage, target.index, { today, probabilities }) : deals),
+    () =>
+      activeId !== null && target && !byKeyboard
+        ? applyMove(deals, activeId, target.stage, target.index, { today, probabilities })
+        : deals,
     [deals, activeId, target, byKeyboard, today, probabilities],
   );
   const columns = useMemo(() => toColumns(shown), [shown]);
@@ -97,7 +115,9 @@ export function Board({ deals }: { deals: Deal[] }) {
   };
   const onDragOver = (event: DragOverEvent) => {
     const next = resolve(event);
-    setTarget((current) => (next && current && next.stage === current.stage && next.index === current.index ? current : next ?? current));
+    setTarget((current) =>
+      next && current && next.stage === current.stage && next.index === current.index ? current : (next ?? current),
+    );
   };
   const onDragEnd = (event: DragEndEvent) => {
     const final = resolve(event) ?? target;

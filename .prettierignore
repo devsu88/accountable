@@ -1,0 +1,10 @@
+community_contributions/
+course/
+docs/
+assets/
+data/
+e2e/.data/
+coverage/
+*.md
+package-lock.json
+uv.lock

@@ -16,7 +16,11 @@ const columns: ColumnDef<Contact>[] = [
   {
     accessorKey: "name",
     header: "Name",
-    cell: ({ row }) => <Link to={`/contacts/${row.original.id}`} className={styles.nameCell}>{row.original.name}</Link>,
+    cell: ({ row }) => (
+      <Link to={`/contacts/${row.original.id}`} className={styles.nameCell}>
+        {row.original.name}
+      </Link>
+    ),
   },
   {
     id: "organization",
@@ -49,9 +53,16 @@ export function ContactsPage() {
   return (
     <>
       <PageHeader title="Contacts" subtitle="Leads, qualified contacts and customers">
-        <Button onClick={() => forms.add("contact")}><Plus size={16} aria-hidden />Add contact</Button>
+        <Button onClick={() => forms.add("contact")}>
+          <Plus size={16} aria-hidden />
+          Add contact
+        </Button>
       </PageHeader>
-      {isLoading ? <Loading /> : isError ? <LoadFailed onRetry={() => refetch()} /> : (
+      {isLoading ? (
+        <Loading />
+      ) : isError ? (
+        <LoadFailed onRetry={() => refetch()} />
+      ) : (
         <DataTable
           data={data!.filter((c) => filter === "all" || c.status === filter)}
           columns={columns}

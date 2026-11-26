@@ -67,9 +67,33 @@
 }
 
 /* A stage sets three variables that chips, columns and bars read from. */
-[data-stage="new"] { --stage: var(--primary); --stage-tint: var(--primary-tint); --stage-text: var(--primary-text); }
-[data-stage="qualified"] { --stage: var(--secondary); --stage-tint: var(--secondary-tint); --stage-text: var(--secondary-text); }
-[data-stage="proposal"] { --stage: var(--tertiary); --stage-tint: var(--tertiary-tint); --stage-text: var(--tertiary-text); }
-[data-stage="negotiation"] { --stage: var(--info); --stage-tint: var(--info-tint); --stage-text: var(--info-text); }
-[data-stage="won"] { --stage: var(--ink); --stage-tint: var(--ink-tint); --stage-text: var(--ink); }
-[data-stage="lost"] { --stage: var(--neutral); --stage-tint: var(--neutral-tint); --stage-text: var(--ink-muted); }
+[data-stage="new"] {
+  --stage: var(--primary);
+  --stage-tint: var(--primary-tint);
+  --stage-text: var(--primary-text);
+}
+[data-stage="qualified"] {
+  --stage: var(--secondary);
+  --stage-tint: var(--secondary-tint);
+  --stage-text: var(--secondary-text);
+}
+[data-stage="proposal"] {
+  --stage: var(--tertiary);
+  --stage-tint: var(--tertiary-tint);
+  --stage-text: var(--tertiary-text);
+}
+[data-stage="negotiation"] {
+  --stage: var(--info);
+  --stage-tint: var(--info-tint);
+  --stage-text: var(--info-text);
+}
+[data-stage="won"] {
+  --stage: var(--ink);
+  --stage-tint: var(--ink-tint);
+  --stage-text: var(--ink);
+}
+[data-stage="lost"] {
+  --stage: var(--neutral);
+  --stage-tint: var(--neutral-tint);
+  --stage-text: var(--ink-muted);
+}
