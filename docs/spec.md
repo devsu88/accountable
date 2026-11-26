@@ -522,3 +522,46 @@ Passing tests isn't the finish line. Success criterion 8, a person using the app
 ## Success criteria
 
 The eight success criteria in `docs/intent.md` are the acceptance test for this spec, unchanged.
+
+## After the MVP
+
+Not part of the MVP, and not covered by the success criteria above. Build only once the MVP is done, success criterion 8 included.
+
+### Dashboard date range
+
+Asked for on Nov 26, 2026, after using the app: choose a start and end date that the dashboard's charts cover, in place of the fixed last 12 months.
+
+**What the range applies to.** Only the panels that describe a period:
+
+| Follows the range | Stays as it is |
+|---|---|
+| Revenue won (line chart) | Open pipeline and expected revenue (they describe today) |
+| Deals won and lost (bar chart) | Won this month, with its comparison with last month |
+| Sales funnel (deals created in the range) | Open pipeline by stage (the split bar) |
+| Win rate (deals closed in the range) | Follow-ups (overdue and next 7 days are relative to today) |
+| | Recent activity |
+
+The win rate's caption names the range instead of "last 12 months".
+
+**The control:**
+- It replaces the "Last 12 months" label on the right of the dashboard's page header. It's a button showing the current range, either "Last 12 months" or dates such as "Mar 1, 2026 – Nov 25, 2026".
+- Clicking it opens a popover holding a start date, an end date, an Apply button and a "Last 12 months" button that goes back to the default. It uses native date inputs in a Radix popover, so no new library is needed.
+- The default, and what the dashboard shows with nothing chosen, is the last 12 months, exactly as now.
+- The range is kept in the URL as `/?from=YYYY-MM-DD&to=YYYY-MM-DD`, so a refresh or a shared link shows the same range. A URL without both parameters shows the default.
+
+**Rules:**
+- Both dates are included. The start can't be after the end, and the end can't be after today.
+- The range can be at most 5 years long.
+- Charts stay month by month. The first and last months count only the days inside the range, and their labels say so in the hover text, such as "Mar 1 – 25, 2026".
+- A won deal counts in the month of its close date, as now. A deal counts if that date falls inside the range.
+
+**API:**
+- `GET /api/dashboard` takes optional `from` and `to` query parameters. Without them it returns the last 12 months, as now.
+- The response adds `period: {from, to, is_default}`.
+- A bad range gets a 422 naming `from` or `to`, such as "The start can't be after the end".
+- The rule for the default window stays in `rules.py`, so the backend remains the only place the figures are worked out.
+
+**Tests:**
+- **Backend:** with no parameters, the response is unchanged. A range limits the monthly series, the funnel and the win rate, and leaves the other figures alone. Partial first and last months count only the days in the range. Each bad range gets its 422.
+- **Frontend:** the popover refuses a start after the end, an end after today and a range over 5 years, with the message under the field.
+- **End to end:** choosing a range changes the charts and the win rate but not the open pipeline or the follow-ups. A refresh keeps the range. "Last 12 months" goes back to the default.
