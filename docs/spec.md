@@ -24,13 +24,14 @@ It has five sections: Dashboard, Organizations, Contacts, Deals and Pipeline (se
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch.
 - US English throughout: dates shown like Nov 25, 2026, and money like $12,500.
-- Light mode, designed for a laptop or desktop screen.
+- Designed for a laptop or desktop screen. Light mode by default, with a dark mode one click away.
 
 ### Not in the product
 
 - Sign-in, user accounts and several users, or a record of who did what.
 - Use from anywhere but the computer it runs on.
-- Dark mode and phone layouts.
+- Phone layouts.
+- Following the computer's own light or dark setting.
 - AI features.
 - Email, calendar and phone integrations.
 - Currencies other than US dollars.
@@ -170,12 +171,22 @@ The counts come from a `GET …/delete-impact` endpoint, called when the dialog 
 ## Screens
 
 All screens share one shell, from the chosen mockup (see *Chosen mockup*):
-- **Top bar:** a white bar that floats near the top of the page, with rounded corners and a soft shadow, and no line under it. It holds:
-  - On the left, the Accountable wordmark: a Midnight dot with a Sea Green centre.
-  - The five sections as pill-shaped tabs, in this order: Dashboard, Organizations, Contacts, Deals, Pipeline. The current one is a Midnight pill with white text.
-  - On the right, the "Add deal" button.
+- **Top bar:** a bar in the panel colour that floats near the top of the page, with rounded corners and a soft shadow, and no line under it. It holds:
+  - On the left, the Accountable wordmark: an ink dot with a Sea Green centre.
+  - The five sections as pill-shaped tabs, in this order: Dashboard, Organizations, Contacts, Deals, Pipeline. The current one is an ink pill: Midnight with white text in light mode, Sea Mist with Midnight text in dark mode.
+  - On the right, the mode toggle, then the "Add deal" button.
 - **Page header:** a large title in the accent serif, a short line of context under it in the body font, and the page's own figures or actions on the right.
-- **Content:** on the `#F0F4F5` page background, in white panels with large rounded corners and a soft shadow, and no outlines.
+- **Content:** on the page background, in panels with large rounded corners and a soft shadow, and no outlines.
+
+The colours named on the screens below are light mode's. In dark mode each one takes its dark counterpart (see *Light and dark mode* under *Look*).
+
+**Mode toggle:**
+- A round icon button in the top bar, so it's on every screen: a moon in light mode, a sun in dark mode.
+- A click, or Enter or Space when it has focus, switches the whole app at once without a reload: every section, chart, dialog and message.
+- Its accessible name stays "Dark mode", and it reports whether dark mode is on as its pressed state.
+- Light mode is the default. The app doesn't follow the computer's own light or dark setting.
+- The choice is kept in the browser's local storage, so it survives a refresh, a restart and `npm run seed`. Another browser starts in light mode.
+- The saved mode applies before the page first appears, so a dark screen never flashes light while it loads.
 
 URLs:
 
@@ -354,7 +365,7 @@ What it brings, compared with the other two mockups:
 - **Follow-ups:** overdue and upcoming are both visible at once, with no tabs to click.
 - **Pipeline:** columns tinted in their stage colours, so each stage is easy to tell apart. Cards are wide enough to show a probability bar.
 
-The tables and record pages weren't mocked up. They use the same shell, panels, chips and type as the mockup.
+The tables and record pages weren't mocked up. They use the same shell, panels, chips and type as the mockup. The mockup is light mode only; dark mode follows the brand's dark surfaces and *Light and dark mode* under *Look*.
 
 ## Look
 
@@ -379,34 +390,47 @@ Type scale:
 
 ### Colours
 
-| Token | Value | Use |
-|---|---|---|
-| ink | `#073B4C` Midnight | body text, headings, the Won stage |
-| ink-muted | `#4F6F7A` | secondary text (5.4:1 on white) |
-| page | `#F0F4F5` | page background |
-| panel | `#FFFFFF` | panels, cards, dialogs |
-| primary | `#06D6A0` Sea Green, Midnight text | main buttons, the active nav item, the New stage |
-| secondary | `#FFC145` Marigold, Midnight text | the Qualified stage |
-| tertiary | `#F78C6B` Coral, Midnight text | the Proposal stage |
-| info | `#118AB2` Cerulean | the Negotiation stage, links, focus rings |
-| alert | `#EF476F` Raspberry | late, overdue, delete |
-| neutral | `#8A9BA1` | the Lost stage, lost bars |
+| Token | Light mode | Dark mode | Use |
+|---|---|---|---|
+| ink | `#073B4C` Midnight | `#CDD8DB` Sea Mist | body text, headings, the Won stage, the current tab, the wordmark dot |
+| ink-muted | `#4F6F7A` (5.4:1 on white) | `#93A9B0` (8.5:1 on black, 6.7:1 on the page) | secondary text |
+| page | `#F0F4F5` | `#04232E` | page background |
+| panel | `#FFFFFF` | `#000000` | panels, cards, the top bar, dialogs |
+| primary | `#06D6A0` Sea Green, Midnight text | the same | main buttons, the New stage |
+| secondary | `#FFC145` Marigold, Midnight text | the same | the Qualified stage |
+| tertiary | `#F78C6B` Coral, Midnight text | the same | the Proposal stage |
+| info | `#118AB2` Cerulean | the same | the Negotiation stage, links, focus rings |
+| alert | `#EF476F` Raspberry | the same | late, overdue, delete |
+| neutral | `#8A9BA1` | the same | the Lost stage, lost bars |
 
-Darker text versions of the brand colours, each at least 4.5:1 on white:
+Text versions of the brand colours. In light mode they are darker, each at least 4.5:1 on white. In dark mode they are the brand colours lightened 30% towards white, as the brand asks, each at least 4.5:1 on both black and the dark page:
 
-| Colour | Text version | Contrast on white |
-|---|---|---|
-| Sea Green | `#047857` | 5.5:1 |
-| Marigold | `#8A5A00` | 5.9:1 |
-| Coral | `#A8431F` | 6.0:1 |
-| Cerulean | `#0E7490` | 5.4:1 |
-| Raspberry | `#B8264B` | 6.2:1 |
+| Colour | Light mode | Contrast on white | Dark mode | Contrast on black, on the page |
+|---|---|---|---|---|
+| Sea Green | `#047857` | 5.5:1 | `#51E2BC` | 13.0:1, 10.1:1 |
+| Marigold | `#8A5A00` | 5.9:1 | `#FFD47D` | 15.0:1, 11.7:1 |
+| Coral | `#A8431F` | 6.0:1 | `#F9AE97` | 11.5:1, 9.0:1 |
+| Cerulean | `#0E7490` | 5.4:1 | `#58ADC9` | 8.2:1, 6.4:1 |
+| Raspberry | `#B8264B` | 6.2:1 | `#F47E9A` | 8.3:1, 6.5:1 |
 
-Chips use a pale tint of the colour (about 15% on white) with the text version of the colour. Solid fills with Midnight text are fine at any size. Solid Cerulean and Raspberry take white text only at 14 px semibold or larger: the brand pairs both with white text, but that contrast (3.96:1 and 3.62:1) is below WCAG AA for small text.
+Chips use a tint of the colour with the text version of the colour: a pale tint in light mode (about 15% on white), a deep one in dark mode (about 20% on black, where every chip's text is at least 6.8:1). Solid fills with Midnight text are fine at any size. Solid Cerulean and Raspberry take white text only at 14 px semibold or larger: the brand pairs both with white text, but that contrast (3.96:1 and 3.62:1) is below WCAG AA for small text.
 
-Stage colours: the four open stages take the first four brand colours in order: New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean. Won is Midnight, solid and confident. Lost is the neutral grey. Raspberry is kept for late, overdue and destructive actions, never a stage.
+Stage colours: the four open stages take the first four brand colours in order: New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean. Won is the ink colour, solid and confident: Midnight in light mode, Sea Mist in dark mode. Lost is the neutral grey. Raspberry is kept for late, overdue and destructive actions, never a stage.
 
-Charts follow the brand's order when several series sit side by side: Sea Green, Marigold, Coral, then Cerulean and Raspberry. Gradients are kept to the line chart's area fill.
+Charts follow the brand's order when several series sit side by side: Sea Green, Marigold, Coral, then Cerulean and Raspberry. Gradients are kept to the line chart's area fill. Charts take every colour from the tokens, so they switch with the mode like everything else.
+
+### Light and dark mode
+
+Light mode is as described above. Dark mode keeps the same layout, type and shapes, on the brand's dark surfaces:
+- **Surfaces:** the page is `#04232E`. Panels, cards, the top bar and dialogs are black. Text is Sea Mist, and secondary text the dark ink-muted.
+- **Brand fills:** solid Sea Green, Marigold, Coral, Cerulean, Raspberry and the Lost grey stay as they are, and so does the text on them: Midnight, or white on Cerulean and Raspberry as above.
+- **Midnight fills:** everything filled with Midnight in light mode is filled with Sea Mist, with Midnight text (8.3:1): the Won chip, column header, funnel section and chart bars, the current tab and the wordmark dot.
+- **Tints:** chip tints, the pipeline's column tints and the overdue rows' Raspberry tint become deep tints of their colour on black, in place of pale tints on white.
+- **Messages:** the confirmation in the corner stays the opposite of the page: Midnight with white text in light mode, Sea Mist with Midnight text in dark mode. An error message is deep Raspberry `#7F1D3A` with white text (9.8:1) in light mode, and pale Raspberry `#FDE3E9` with `#7F1D3A` text (8.1:1) in dark mode.
+- **Shadows:** a shadow barely shows on a dark page, so black panels stand apart from the page by their colour. A dragged card still tilts and takes a stronger shadow.
+- **Dialogs:** the page behind an open dialog is dimmed more deeply, so the black dialog stands out.
+- **The browser's own controls,** such as date pickers and scroll bars, follow the mode.
+- **Focus:** the same Cerulean ring, at 4.1:1 on the page and 5.3:1 on black, above the 3:1 WCAG AA asks of it.
 
 ### Shapes and spacing
 
@@ -414,7 +438,7 @@ Charts follow the brand's order when several series sit side by side: Sea Green,
 - Corner radius: panels 20 px; the top bar and dialogs 16 px; cards 12 px; inputs and buttons 10 px; chips, nav tabs and tick boxes fully rounded.
 - No outlines on panels and cards. A soft shadow lifts them off the page, and a stronger one shows a card being dragged.
 - No single-edge borders on panels, and no rule across the top of the page.
-- Tables use light row dividers and a row highlight on hover, inside a white panel.
+- Tables use light row dividers and a row highlight on hover, inside a panel.
 
 ### Words
 
@@ -427,7 +451,7 @@ Plain business English:
 
 ### Accessibility
 
-- Text and controls meet WCAG AA contrast.
+- Text and controls meet WCAG AA contrast, in both light and dark mode.
 - Every action works from the keyboard, focus is always visible (a Cerulean ring), and dialogs trap focus and give it back when they close.
 - Charts have a text summary for screen readers.
 - Status and stage are never shown by colour alone, so chips always carry their word.
@@ -449,6 +473,8 @@ The stack is the one in `docs/TECH_STACK.md`. Each job uses a popular library ra
 | Dialogs, menus, tabs, tooltips | Radix UI primitives |
 | Icons | Lucide |
 | Dates | date-fns |
+
+**Light and dark mode:** no library. A `data-theme` attribute on the page's root element picks the dark set of colour tokens in `frontend/src/styles/tokens.css`. Every colour in the app, charts included, comes from those tokens, so no component sets a colour of its own. A short script in `index.html` sets the attribute from local storage before the page first draws.
 
 **Data loading:**
 - Dashboard figures are worked out by the backend in one `GET /api/dashboard` call, so the definitions live in one place and can be tested.
@@ -522,6 +548,7 @@ Tests sit at three levels. `npm test` runs all three and fails if any fails.
 - The board's optimistic totals and reordering.
 - Form validation.
 - The late-deal and follow-up checks.
+- The mode toggle: light by default, and a click switches the mode and saves it.
 
 **End-to-end (Playwright with the installed Chrome):** each way a salesperson uses the product walked through in the browser, on its own database and ports, such as:
 - Add, search, sort, edit and delete on each table, then refresh and check.
@@ -530,5 +557,6 @@ Tests sit at three levels. `npm test` runs all three and fails if any fails.
 - Add a deal in a column.
 - Log an activity with a follow-up and see it on the dashboard; mark it done.
 - Move a deal to Won and see the dashboard change.
+- Switch to dark mode, move between sections and see it hold, reload and see it's still dark, then switch back to light.
 - Reset with the seed command.
 - Check that the browser console has no errors on every screen, and that nothing is requested from a host other than localhost.

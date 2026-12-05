@@ -8,7 +8,7 @@ Accountable only has a light mode, and some people prefer a dark screen.
 
 A dark mode with a toggle on every page, across every section.
 
-- The toggle is a round moon/sun icon button on the right of the top bar, just before "Add deal". Its accessible name says what it does ("Switch to dark mode", "Switch to light mode") and it reports its pressed state.
+- The toggle is a round moon/sun icon button on the right of the top bar, just before "Add deal". Its accessible name stays "Dark mode", and it reports whether dark mode is on as its pressed state.
 - In dark mode, everything filled with Midnight today (the Won stage's chip, column header and chart bars, the active nav tab and the wordmark dot) uses Sea Mist `#CDD8DB` with Midnight text instead, so Won and the active tab keep the ink colour in both modes.
 
 ## Constraints
