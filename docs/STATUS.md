@@ -20,6 +20,8 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
 - Hooks: a lefthook pre-commit hook (format the staged files, then lint, types and gitleaks), a Claude Code Stop hook that runs `npm run check:quick` and sends failures back once, and a Claude Code hook that blocks edits to `.env` files.
 - Checks: `npm run check` (Prettier, ESLint, `tsc`, ruff, ty, a complexity limit of 15, gitleaks, then `npm test` with at least 80% unit-test line coverage on each side), `npm run check:quick` (the same without the end-to-end tests) and `npm run format`. The code was fixed to pass them, and the frontend gained page tests (`frontend/src/pages/pages.test.tsx`) to reach its coverage.
 - CI: `.github/workflows/ci.yml`, one job named `check` on every push to any branch. It installs gitleaks (checksum verified) and scans the whole history first, then installs Node (from `.nvmrc`) and uv and runs `npm run check` with the Google Chrome on GitHub's runner. On failure it uploads the Playwright HTML report (`playwright-report/`, now written by every end-to-end run). No secrets.
+- Secret checks proven: a fake key in `frontend/src/main.tsx` was stopped by the pre-commit hook, and with `--no-verify` CI failed at its first scan within seconds. The throwaway branch is deleted.
+- Harness improvement step: `docs/IMPROVE.md`, followed at Deploy after the review fixes and before the merge (linked from `AGENTS.md`).
 
 ## Tests
 

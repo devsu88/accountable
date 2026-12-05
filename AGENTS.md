@@ -21,6 +21,8 @@ Each change has its own folder, `docs/changes/<branch name>/`, named after the g
 
 Read only the current change's folder, the one matching `git branch --show-current`. The other folders are past changes: don't read them. A change isn't finished until `docs/spec.md` describes the product with the change in place.
 
+At Deploy, after the review fixes and before the merge, follow `docs/IMPROVE.md` to improve the harness.
+
 ## Checks and tests
 
 `npm run check` runs every check and exits non-zero if any of them fails. Run it before finishing any piece of work, and fix what it finds until it passes. Don't weaken a rule, disable it inline or lower a threshold to make it pass; if a rule doesn't suit the project, ask first. It runs:
