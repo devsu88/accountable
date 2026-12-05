@@ -34,7 +34,9 @@ export default defineConfig({
       timeout: 60_000,
     },
     {
-      command: `npm run dev -w frontend -- --port ${WEB_PORT}`,
+      // Bound to 127.0.0.1, like baseURL: Vite's default "localhost" can resolve to ::1 only (as on
+      // GitHub's Ubuntu runner), and then nothing answers at 127.0.0.1.
+      command: `npm run dev -w frontend -- --port ${WEB_PORT} --host 127.0.0.1`,
       url: `http://127.0.0.1:${WEB_PORT}`,
       env: { API_PORT: String(API_PORT) },
       reuseExistingServer: false,
