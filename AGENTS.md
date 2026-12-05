@@ -33,6 +33,8 @@ Read only the current change's folder, the one matching `git branch --show-curre
 
 `npm run check:quick` runs the same checks without the end-to-end tests, for quick feedback while working. `npm run format` fixes the formatting.
 
+CI (`.github/workflows/ci.yml`, GitHub Actions) runs on every push to any branch: gitleaks over the whole history first, then `npm run check` on Linux with the runner's Google Chrome. It uses no secrets. When it fails, the Playwright report is uploaded as an artifact of the run.
+
 ## Hooks
 
 - **Git pre-commit (lefthook, `lefthook.yml`):** formats the staged files, then runs ESLint, ruff, `tsc`, ty and gitleaks on them. No tests, so it stays quick. `npm install` installs it.

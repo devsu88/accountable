@@ -17,6 +17,8 @@ Commands are npm scripts in a `package.json` at the repo root, with `frontend/` 
 - `npm run check` runs every check (formatting, linting, types, complexity, secrets) and then all the tests; `npm run check:quick` skips the end-to-end tests
 - `npm run format` fixes the formatting
 
+CI runs on GitHub Actions (`.github/workflows/ci.yml`): on every push, gitleaks scans the history, then `npm run check` runs.
+
 `docs/STATUS.md` says how to run the app. `README.md` is the course's own guide, so leave it as it is.
 
 Testing will cover:

@@ -60,7 +60,13 @@ test("drag a card lower in its own column, and it keeps its place after a refres
     .toEqual([before[1].id, before[2].id, before[0].id, ...before.slice(3).map((d) => d.id)]);
   const shown = await names(page, "qualified");
   await page.reload();
-  expect(await names(page, "qualified")).toEqual(shown);
+  // A web-first assertion, because the board's cards arrive after the reload.
+  await expect(
+    page
+      .getByTestId("column-qualified")
+      .getByTestId(/^card-/)
+      .locator("p:first-child"),
+  ).toHaveText(shown);
   expect(shown[2]).toBe(before[0].name);
 });
 
