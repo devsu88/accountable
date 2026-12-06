@@ -1,6 +1,6 @@
 # Status
 
-The MVP is built, as `docs/spec.md` describes, and all three test suites pass. The one thing left is the by-eye walkthrough in Chrome (success criterion 8), which a person has to do. See *Still to do*.
+The MVP and dark mode are built, as `docs/spec.md` describes, and all three test suites pass. The one thing left is the by-eye walkthrough in Chrome (success criterion 8), which a person has to do. See *Still to do*.
 
 ## Done
 
@@ -32,6 +32,7 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
   - The revenue chart's highlighted month had Recharts' built-in white ring in dark mode; its ring is now `--panel`.
   - In dark mode the page was white until the app's CSS loaded, because the Vite dev server loads `tokens.css` with the app's code. A `<style>` in `index.html` now repeats `color-scheme: dark` for `:root[data-theme="dark"]`, so the browser's own background is dark from the first paint.
   - `docs/spec.md` corrected: the Won chip is a tint in both modes, not a Midnight fill, and the lowest dark contrast for secondary text and chips is 6.6:1.
+- Harness, after the dark mode review (`docs/IMPROVE.md`): `AGENTS.md` now says to check what `intent.md` and `docs/spec.md` say about today's product in the code and to work out the figures they give, that the person makes the commits and is told when a stage is ready to commit, and how to get the Node version in `.nvmrc` in a new shell. `docs/IMPROVE.md` now says where to look and keeps a list of mistakes seen once. A change to `docs/STANDARDS.md` was suggested, for the person to make.
 
 ## Tests
 
