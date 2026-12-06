@@ -1,4 +1,6 @@
 :root {
+  color-scheme: light;
+
   /* Brand colours */
   --ink: #073b4c;
   --ink-muted: #4f6f7a;
@@ -32,6 +34,26 @@
   --row-hover: #f6f9fa;
   --focus: var(--info);
 
+  /* Text on fills: on-ink on an ink fill, on-bright on Sea Green, Marigold, Coral and grey,
+     on-strong on Cerulean and Raspberry */
+  --on-ink: #ffffff;
+  --on-ink-muted: #edf0f1;
+  --on-bright: #073b4c;
+  --on-strong: #ffffff;
+
+  /* Controls and surfaces */
+  --primary-hover: #05c394;
+  --alert-hover: #e03a62;
+  --control-hover: #e8eef0;
+  --track: #edf1f2;
+  --overlay: rgba(4, 35, 46, 0.4);
+  --toast-icon: var(--primary);
+  --toast-error: #7f1d3a;
+  --on-toast-error: #ffffff;
+  --toast-error-icon: #ffd1dc;
+  --column-add: rgba(255, 255, 255, 0.75);
+  --drop-slot: rgba(17, 138, 178, 0.35);
+
   /* Shape */
   --radius-panel: 20px;
   --radius-dialog: 16px;
@@ -42,6 +64,8 @@
   --shadow-panel: 0 1px 2px rgba(7, 59, 76, 0.04), 0 8px 24px rgba(7, 59, 76, 0.05);
   --shadow-bar: 0 1px 2px rgba(7, 59, 76, 0.05), 0 6px 20px rgba(7, 59, 76, 0.06);
   --shadow-card: 0 1px 2px rgba(7, 59, 76, 0.07);
+  --shadow-card-hover: 0 2px 8px rgba(7, 59, 76, 0.12);
+  --shadow-segment: 0 1px 2px rgba(7, 59, 76, 0.1);
   --shadow-lift: 0 14px 30px rgba(7, 59, 76, 0.22);
   --shadow-dialog: 0 20px 60px rgba(7, 59, 76, 0.25);
 
@@ -64,6 +88,59 @@
   --text-body: 14px;
   --text-small: 12px;
   --text-figure: 32px;
+}
+
+/* Dark mode: set by data-theme on <html> (index.html before the first paint, then lib/theme.ts).
+   Only the colours that change are listed; the rest are the same in both modes. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ink: #cdd8db;
+  --ink-muted: #93a9b0;
+  --page: #04232e;
+  --panel: #000000;
+
+  /* The brand colours lightened 30% towards white, each 4.5:1 or better on black and on the page */
+  --primary-text: #51e2bc;
+  --secondary-text: #ffd47d;
+  --tertiary-text: #f9ae97;
+  --info-text: #58adc9;
+  --alert-text: #f47e9a;
+
+  /* Deep tints, about 20% on black */
+  --primary-tint: #012b20;
+  --secondary-tint: #33270e;
+  --tertiary-tint: #311c15;
+  --info-tint: #031c24;
+  --ink-tint: #292b2c;
+  --neutral-tint: #1c1f20;
+  --alert-tint: #300e16;
+  --alert-wash: #18070b;
+
+  --divider: #1f2021;
+  --row-hover: #141616;
+
+  --on-ink: #073b4c;
+  --on-ink-muted: #2f5562;
+
+  --control-hover: #14313c;
+  --track: #1f2021;
+  --overlay: rgba(0, 0, 0, 0.6);
+  /* Sea Green barely shows on the Sea Mist toast (1.3:1); its light-mode text version is 3.8:1 */
+  --toast-icon: #047857;
+  --toast-error: #fde3e9;
+  --on-toast-error: #7f1d3a;
+  --toast-error-icon: #b8264b;
+  --column-add: rgba(0, 0, 0, 0.6);
+  --drop-slot: rgba(88, 173, 201, 0.5);
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-bar: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 14px 30px rgba(0, 0, 0, 0.6);
+  --shadow-dialog: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
 /* A stage sets three variables that chips, columns and bars read from. */

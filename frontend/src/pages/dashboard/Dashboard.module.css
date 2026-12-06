@@ -220,7 +220,7 @@
   top: 8px;
   bottom: 8px;
   width: 2px;
-  background: #edf1f2;
+  background: var(--track);
   border-radius: 2px;
 }
 .ev {
@@ -236,8 +236,8 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #fff;
-  box-shadow: 0 0 0 2px #edf1f2;
+  background: var(--panel);
+  box-shadow: 0 0 0 2px var(--track);
 }
 .evText {
   font-weight: 500;
@@ -260,7 +260,7 @@
 }
 .tip {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   border-radius: 10px;
   padding: 8px 12px;
   font-size: var(--text-small);

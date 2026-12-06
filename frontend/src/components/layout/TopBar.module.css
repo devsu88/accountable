@@ -54,9 +54,12 @@
 }
 .tab[aria-current="page"] {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-weight: 600;
 }
-.add {
+.end {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }

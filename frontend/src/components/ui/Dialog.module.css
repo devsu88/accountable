@@ -1,7 +1,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(4, 35, 46, 0.4);
+  background: var(--overlay);
   z-index: 50;
   animation: fade 140ms ease-out;
 }

@@ -39,10 +39,10 @@
   line-height: 1.45;
 }
 .field :is(input, select, textarea):hover {
-  background: #e8eef0;
+  background: var(--control-hover);
 }
 .field :is(input, select, textarea):focus {
-  background: #fff;
+  background: var(--panel);
   box-shadow: inset 0 0 0 1.5px var(--info);
   outline: none;
 }

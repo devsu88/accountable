@@ -8,6 +8,15 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23073B4C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2306D6A0'/%3E%3C/svg%3E"
     />
     <title>Accountable</title>
+    <script>
+      // Applies the saved mode before the first paint, so a dark screen never flashes light.
+      // The key and attribute match src/lib/theme.ts, which switches and saves the mode afterwards.
+      try {
+        if (localStorage.getItem("accountable-theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {
+        // Storage is blocked: stay in light mode.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

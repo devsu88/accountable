@@ -19,19 +19,20 @@
   padding: 12px 14px;
   border-radius: var(--radius-card);
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   box-shadow: var(--shadow-dialog);
   font-weight: 500;
 }
 .toast[data-tone="error"] {
-  background: #7f1d3a;
+  background: var(--toast-error);
+  color: var(--on-toast-error);
 }
 .toast > svg {
   flex: none;
-  color: var(--primary);
+  color: var(--toast-icon);
 }
 .toast[data-tone="error"] > svg {
-  color: #ffd1dc;
+  color: var(--toast-error-icon);
 }
 .toast > div:first-of-type {
   flex: 1;

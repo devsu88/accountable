@@ -22,14 +22,20 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
 - CI: `.github/workflows/ci.yml`, one job named `check` on every push to any branch. It installs gitleaks (checksum verified) and scans the whole history first, then installs Node (from `.nvmrc`) and uv and runs `npm run check` with the Google Chrome on GitHub's runner. On failure it uploads the Playwright HTML report (`playwright-report/`, now written by every end-to-end run). No secrets.
 - Secret checks proven: a fake key in `frontend/src/main.tsx` was stopped by the pre-commit hook, and with `--no-verify` CI failed at its first scan within seconds. The throwaway branch is deleted.
 - Harness improvement step: `docs/IMPROVE.md`, followed at Deploy after the review fixes and before the merge (linked from `AGENTS.md`).
+- **Dark mode** (`docs/changes/dark-mode/`): intent agreed, `docs/spec.md` updated, and built from `plan.md`, phases 0 to 4:
+  - Every colour is a token in `frontend/src/styles/tokens.css`, with the new on-ink, on-bright, hover, track, overlay, toast and shadow tokens. `styles/colours.test.ts` fails on any hex, `rgb()` or `hsl()` colour anywhere else under `frontend/src`.
+  - `:root[data-theme="dark"]` holds the dark values and `color-scheme: dark`. A script in `frontend/index.html` applies the saved mode before the first paint; `lib/theme.ts` switches and saves it afterwards (key `accountable-theme`).
+  - The moon/sun toggle (`components/layout/ThemeToggle.tsx`) sits in the top bar just before "Add deal".
+  - Light mode was compared, full page, with screenshots taken before the change (every screen, the deal dialog, a delete confirmation and the "Deal saved" toast): identical apart from the toggle, after phase 1 and again at the end. The temporary baseline spec is deleted.
+- Test, dark mode: checked by hand in Chrome on Dec 6, 2026, and everything works. The screenshots of success criterion 3 are saved in `docs/changes/dark-mode/`: `dashboard-light.png`, `dashboard-dark.png`, `pipeline-light.png` and `pipeline-dark.png`, full page at 1440 × 900 with the sample data. The Negotiation column's dark tint is close to the dark page, and was judged fine as it is.
 
 ## Tests
 
 | Suite | Command | Count |
 |---|---|---|
 | Backend (pytest) | `npm run test:backend` | 67, 97% line coverage |
-| Frontend (Vitest) | `npm run test:frontend` | 71, 83% line coverage |
-| End to end (Playwright, installed Chrome) | `npm run test:e2e` | 38 |
+| Frontend (Vitest) | `npm run test:frontend` | 81, 84% line coverage |
+| End to end (Playwright, installed Chrome) | `npm run test:e2e` | 41 |
 
 `npm test` runs all three. `npm run check` runs every check and then `npm test`.
 
@@ -65,6 +71,8 @@ npm run seed     # wipe the data and bring back the sample data (safe while the 
 - Frontend coverage counts lines and statements, not functions and branches (agreed on Nov 26, 2026). Dragging cards on the board needs real layout, so it's covered by the end-to-end tests rather than the unit tests.
 - Backend coverage uses Python's `sys.monitoring` (`core = "sysmon"`); the older tracer made the 3,000-deal timing test fail.
 - gitleaks scans the working tree and the git history. It allows the git-ignored `.env` and skips third-party and generated folders (`.gitleaks.toml`).
+- Dark mode: `currentTheme()` reads the attribute on `<html>` rather than local storage. `index.html` has already applied the saved mode, so the toggle shows what's on screen even when storage is blocked.
+- Dark mode: the toast's tick has its own token, `--toast-icon`. Sea Green on the Sea Mist toast is 1.3:1, so dark mode uses `#047857` (3.8:1); light mode keeps Sea Green.
 - ESLint's `react-hooks/incompatible-library` warns about TanStack Table's `useReactTable`. It's a warning about React Compiler, which the app doesn't use, so the check doesn't fail on it.
 
 ## Still to do

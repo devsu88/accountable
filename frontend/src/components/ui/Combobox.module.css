@@ -13,11 +13,11 @@
   box-shadow: inset 0 0 0 1.5px transparent;
 }
 .trigger:hover:not(:disabled) {
-  background: #e8eef0;
+  background: var(--control-hover);
 }
 .trigger[aria-expanded="true"],
 .trigger:focus-visible {
-  background: #fff;
+  background: var(--panel);
   box-shadow: inset 0 0 0 1.5px var(--info);
   outline: none;
 }
@@ -41,7 +41,7 @@
   z-index: 70;
   width: var(--radix-popover-trigger-width);
   min-width: 220px;
-  background: #fff;
+  background: var(--panel);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-dialog);
   padding: 6px;

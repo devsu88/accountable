@@ -45,7 +45,7 @@ export function Funnel({ data, width = 680, height = 180 }: Props) {
                 className="mono"
                 fontSize="13"
                 fontWeight="600"
-                fill={d.stage === "won" ? "#fff" : "var(--ink)"}
+                fill={d.stage === "won" ? "var(--on-ink)" : "var(--on-bright)"}
               >
                 {d.count}
               </text>

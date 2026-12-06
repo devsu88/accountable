@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useForms } from "../forms/FormsProvider";
 import { Button } from "../ui/Button";
+import { ThemeToggle } from "./ThemeToggle";
 import styles from "./TopBar.module.css";
 
 const SECTIONS = [
@@ -29,10 +30,13 @@ export function TopBar() {
           </NavLink>
         ))}
       </nav>
-      <Button className={styles.add} onClick={() => forms.add("deal")}>
-        <Plus size={16} aria-hidden />
-        Add deal
-      </Button>
+      <div className={styles.end}>
+        <ThemeToggle />
+        <Button onClick={() => forms.add("deal")}>
+          <Plus size={16} aria-hidden />
+          Add deal
+        </Button>
+      </div>
     </header>
   );
 }
