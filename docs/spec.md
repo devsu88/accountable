@@ -393,7 +393,7 @@ Type scale:
 | Token | Light mode | Dark mode | Use |
 |---|---|---|---|
 | ink | `#073B4C` Midnight | `#CDD8DB` Sea Mist | body text, headings, the Won stage, the current tab, the wordmark dot |
-| ink-muted | `#4F6F7A` (5.4:1 on white) | `#93A9B0` (8.5:1 on black, 6.7:1 on the page) | secondary text |
+| ink-muted | `#4F6F7A` (5.4:1 on white) | `#93A9B0` (8.5:1 on black, 6.6:1 on the page) | secondary text |
 | page | `#F0F4F5` | `#04232E` | page background |
 | panel | `#FFFFFF` | `#000000` | panels, cards, the top bar, dialogs |
 | primary | `#06D6A0` Sea Green, Midnight text | the same | main buttons, the New stage |
@@ -413,7 +413,7 @@ Text versions of the brand colours. In light mode they are darker, each at least
 | Cerulean | `#0E7490` | 5.4:1 | `#58ADC9` | 8.2:1, 6.4:1 |
 | Raspberry | `#B8264B` | 6.2:1 | `#F47E9A` | 8.3:1, 6.5:1 |
 
-Chips use a tint of the colour with the text version of the colour: a pale tint in light mode (about 15% on white), a deep one in dark mode (about 20% on black, where every chip's text is at least 6.8:1). Solid fills with Midnight text are fine at any size. Solid Cerulean and Raspberry take white text only at 14 px semibold or larger: the brand pairs both with white text, but that contrast (3.96:1 and 3.62:1) is below WCAG AA for small text.
+Chips use a tint of the colour with the text version of the colour: a pale tint in light mode (about 15% on white), a deep one in dark mode (about 20% on black, where every chip's text is at least 6.6:1). Solid fills with Midnight text are fine at any size. Solid Cerulean and Raspberry take white text only at 14 px semibold or larger: the brand pairs both with white text, but that contrast (3.96:1 and 3.62:1) is below WCAG AA for small text.
 
 Stage colours: the four open stages take the first four brand colours in order: New Sea Green, Qualified Marigold, Proposal Coral, Negotiation Cerulean. Won is the ink colour, solid and confident: Midnight in light mode, Sea Mist in dark mode. Lost is the neutral grey. Raspberry is kept for late, overdue and destructive actions, never a stage.
 
@@ -424,7 +424,7 @@ Charts follow the brand's order when several series sit side by side: Sea Green,
 Light mode is as described above. Dark mode keeps the same layout, type and shapes, on the brand's dark surfaces:
 - **Surfaces:** the page is `#04232E`. Panels, cards, the top bar and dialogs are black. Text is Sea Mist, and secondary text the dark ink-muted.
 - **Brand fills:** solid Sea Green, Marigold, Coral, Cerulean, Raspberry and the Lost grey stay as they are, and so does the text on them: Midnight, or white on Cerulean and Raspberry as above.
-- **Midnight fills:** everything filled with Midnight in light mode is filled with Sea Mist, with Midnight text (8.3:1): the Won chip, column header, funnel section and chart bars, the current tab and the wordmark dot.
+- **Midnight fills:** everything filled with Midnight in light mode is filled with Sea Mist, with Midnight text (8.3:1): the Won column header, funnel section and chart bars, the current tab and the wordmark dot.
 - **Tints:** chip tints, the pipeline's column tints and the overdue rows' Raspberry tint become deep tints of their colour on black, in place of pale tints on white.
 - **Messages:** the confirmation in the corner stays the opposite of the page: Midnight with white text in light mode, Sea Mist with Midnight text in dark mode. An error message is deep Raspberry `#7F1D3A` with white text (9.8:1) in light mode, and pale Raspberry `#FDE3E9` with `#7F1D3A` text (8.1:1) in dark mode.
 - **Shadows:** a shadow barely shows on a dark page, so black panels stand apart from the page by their colour. A dragged card still tilts and takes a stronger shadow.

@@ -23,19 +23,23 @@ The MVP is built, as `docs/spec.md` describes, and all three test suites pass. T
 - Secret checks proven: a fake key in `frontend/src/main.tsx` was stopped by the pre-commit hook, and with `--no-verify` CI failed at its first scan within seconds. The throwaway branch is deleted.
 - Harness improvement step: `docs/IMPROVE.md`, followed at Deploy after the review fixes and before the merge (linked from `AGENTS.md`).
 - **Dark mode** (`docs/changes/dark-mode/`): intent agreed, `docs/spec.md` updated, and built from `plan.md`, phases 0 to 4:
-  - Every colour is a token in `frontend/src/styles/tokens.css`, with the new on-ink, on-bright, hover, track, overlay, toast and shadow tokens. `styles/colours.test.ts` fails on any hex, `rgb()` or `hsl()` colour anywhere else under `frontend/src`.
+  - Every colour is a token in `frontend/src/styles/tokens.css`, with the new on-ink, on-bright, hover, track, overlay, toast and shadow tokens. `styles/colours.test.ts` fails on any hex, `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()` or `color()` colour, or `white` or `black`, anywhere else under `frontend/src`.
   - `:root[data-theme="dark"]` holds the dark values and `color-scheme: dark`. A script in `frontend/index.html` applies the saved mode before the first paint; `lib/theme.ts` switches and saves it afterwards (key `accountable-theme`).
   - The moon/sun toggle (`components/layout/ThemeToggle.tsx`) sits in the top bar just before "Add deal".
   - Light mode was compared, full page, with screenshots taken before the change (every screen, the deal dialog, a delete confirmation and the "Deal saved" toast): identical apart from the toggle, after phase 1 and again at the end. The temporary baseline spec is deleted.
 - Test, dark mode: checked by hand in Chrome on Dec 6, 2026, and everything works. The screenshots of success criterion 3 are saved in `docs/changes/dark-mode/`: `dashboard-light.png`, `dashboard-dark.png`, `pipeline-light.png` and `pipeline-dark.png`, full page at 1440 × 900 with the sample data. The Negotiation column's dark tint is close to the dark page, and was judged fine as it is.
+- Deploy, dark mode review fixes (Dec 6, 2026), each with an end-to-end test that failed first:
+  - The revenue chart's highlighted month had Recharts' built-in white ring in dark mode; its ring is now `--panel`.
+  - In dark mode the page was white until the app's CSS loaded, because the Vite dev server loads `tokens.css` with the app's code. A `<style>` in `index.html` now repeats `color-scheme: dark` for `:root[data-theme="dark"]`, so the browser's own background is dark from the first paint.
+  - `docs/spec.md` corrected: the Won chip is a tint in both modes, not a Midnight fill, and the lowest dark contrast for secondary text and chips is 6.6:1.
 
 ## Tests
 
 | Suite | Command | Count |
 |---|---|---|
 | Backend (pytest) | `npm run test:backend` | 67, 97% line coverage |
-| Frontend (Vitest) | `npm run test:frontend` | 81, 84% line coverage |
-| End to end (Playwright, installed Chrome) | `npm run test:e2e` | 41 |
+| Frontend (Vitest) | `npm run test:frontend` | 87, 84% line coverage |
+| End to end (Playwright, installed Chrome) | `npm run test:e2e` | 43 |
 
 `npm test` runs all three. `npm run check` runs every check and then `npm test`.
 

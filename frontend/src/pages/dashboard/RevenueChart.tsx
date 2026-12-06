@@ -63,7 +63,7 @@ export function RevenueChart({ months }: { months: Month[] }) {
               strokeWidth={2.5}
               fill="url(#revenue-fill)"
               dot={{ r: 4, fill: "var(--panel)", stroke: "var(--primary-text)", strokeWidth: 2 }}
-              activeDot={{ r: 6 }}
+              activeDot={{ r: 6, stroke: "var(--panel)" }}
               isAnimationActive={false}
             />
           </AreaChart>

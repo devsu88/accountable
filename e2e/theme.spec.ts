@@ -51,6 +51,36 @@ test("dark mode switches the app, holds across sections and dialogs, and survive
   await expectDark(page);
 });
 
+test("the browser's own colours are dark before the app's code has loaded", async ({ page }) => {
+  await page.goto("/");
+  await toggle(page).click();
+  await expectDark(page);
+
+  // Hold the app's code back, then look at the page as it stands with only index.html applied.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/src/main.tsx", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.reload({ waitUntil: "commit" });
+  await page.waitForFunction(() => document.readyState !== "loading");
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe("dark");
+
+  release();
+  await expectDark(page);
+});
+
+test("the revenue chart's highlighted month follows dark mode", async ({ page }) => {
+  await page.goto("/");
+  await toggle(page).click();
+  await expectDark(page);
+
+  const chart = page.getByTestId("revenue-chart");
+  await chart.hover();
+  await expect(chart.locator(".recharts-active-dot circle")).toHaveCSS("stroke", BLACK);
+});
+
 test("switching back to light, here from the keyboard, survives a reload", async ({ page }) => {
   await page.goto("/");
   await toggle(page).click();

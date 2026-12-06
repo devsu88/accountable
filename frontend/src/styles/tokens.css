@@ -93,6 +93,7 @@
 /* Dark mode: set by data-theme on <html> (index.html before the first paint, then lib/theme.ts).
    Only the colours that change are listed; the rest are the same in both modes. */
 :root[data-theme="dark"] {
+  /* index.html repeats this, so it applies before this file loads */
   color-scheme: dark;
 
   --ink: #cdd8db;
